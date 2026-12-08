@@ -1,5 +1,13 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>Adam's Science HQ</title>
+<!-- ===== ADD-ON (SCI) CONFIG: leave empty to use config.js; or paste your Supabase URL + public key here ===== -->
+<script>window.SCI_CONFIG={SUPABASE_URL:"",SUPABASE_ANON_KEY:""};</script>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1e1b4b">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Chakra+Petch:wght@500;600;700&display=swap">
@@ -8805,4 +8813,811 @@ render();
 })();
 </script>
 
+<style id="sci-style">
+/* ===== ADD-ON (SCI) STYLES: new screens start with .sci- or #sci; the original screens are restyled with CSS only ===== */
+:root{--display:'Lexend','Plus Jakarta Sans',system-ui,sans-serif;--body:'Plus Jakarta Sans',system-ui,sans-serif;color-scheme:light}
+body{font-family:var(--body)}
+.sci-h,.sci-hi,.sci-sh,.sci-cta,#sciNav button,.sci-back,.sci-pill{font-family:'Lexend','Plus Jakarta Sans',sans-serif}
+/* hide the old header, old login and old account line (their buttons stay in the page and are still used by code) */
+body.sci-on>header.hud{display:none!important}
+#login,#acct{display:none!important}
+body.sci-on{padding-bottom:96px;padding-top:60px}
+body.sci-on #sprintBar{position:relative}
+/* ===== colour per section ===== */
+body,#sciView,#sciLogin,.sci-step,.sci-top{--c:#4f46e5;--c2:#a855f7;--t:#eef2ff;--d:#3730a3}
+body[data-sci=learn],#sciView[data-sec=learn],.sec-learn{--c:#2563eb;--c2:#38bdf8;--t:#eff6ff;--d:#1e40af}
+body[data-sci=practise],#sciView[data-sec=practise],.sec-practise{--c:#059669;--c2:#34d399;--t:#ecfdf5;--d:#065f46}
+body[data-sci=test],#sciView[data-sec=test],.sec-test{--c:#ea580c;--c2:#fbbf24;--t:#fff7ed;--d:#9a3412}
+body[data-sci=review],#sciView[data-sec=review],.sec-review{--c:#7c3aed;--c2:#c084fc;--t:#f5f3ff;--d:#5b21b6}
+body[data-sci=records],#sciView[data-sec=records]{--c:#0d9488;--c2:#2dd4bf;--t:#f0fdfa;--d:#115e59}
+body[data-sci=parent],#sciView[data-sec=parent]{--c:#475569;--c2:#94a3b8;--t:#f1f5f9;--d:#1e293b}
+/* ===== overlay views ===== */
+#sciView,#sciLogin{position:fixed;left:0;right:0;top:0;bottom:0;overflow:auto;-webkit-overflow-scrolling:touch;display:none}
+#sciView{z-index:40;padding:78px 12px 100px;background:linear-gradient(180deg,var(--t) 0,#fff 420px)}
+#sciLogin{z-index:70;padding:18px 12px;background:linear-gradient(160deg,#eef2ff,#fdf2f8 60%,#fff)}
+body.sci-ov .wrap,body.sci-ov #sprintBar{display:none}
+.sci-wrap{max-width:860px;margin:0 auto}.sci-narrow{max-width:900px}
+.sci-card{background:#fff;border:2px solid #e8edf5;border-radius:22px;padding:14px;margin-bottom:12px;box-shadow:0 6px 16px -10px rgba(15,23,42,.25);color:#0f172a}
+.sci-h{font-size:17px;font-weight:700;margin:0 0 8px;color:#0f172a}
+.sci-sub{font-size:13px;color:#64748b}
+.sci-ul{margin:4px 0 0 18px;padding:0;font-size:14px;color:#334155;line-height:1.7}
+.sci-btn{font:inherit;font-size:14px;font-weight:500;border:2px solid #cbd5e1;background:#f1f5f9;color:#0f172a;border-radius:14px;padding:9px 12px;cursor:pointer;margin:3px 3px 3px 0;box-shadow:0 3px 0 #cbd5e1;transition:transform .08s;font-family:'Lexend','Plus Jakarta Sans',sans-serif}
+.sci-btn:active{transform:translateY(2px);box-shadow:0 1px 0 #cbd5e1}
+.sci-btn:hover{background:#e2e8f0}
+.sci-btn.pri{background:var(--c);border-color:var(--d);box-shadow:0 3px 0 var(--d);color:#fff;font-weight:600}.sci-btn.pri:hover{filter:brightness(1.07);background:var(--c)}
+.sci-btn.warn{background:#fffbeb;border-color:#fcd34d;color:#92400e}.sci-btn[disabled],.sci-btn.lock{opacity:.5;cursor:not-allowed}
+.sci-btn.sel{background:var(--t);border-color:var(--c);color:var(--d);font-weight:600}
+.sci-btn.big{font-size:17px;padding:13px 22px}
+.sci-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.sci-in{font:inherit;font-size:16px;width:100%;box-sizing:border-box;padding:10px 12px;border:2px solid #cbd5e1;border-radius:12px;margin:4px 0 10px;background:#fff;color:#0f172a}
+.sci-chip{display:inline-block;font-size:12px;padding:2px 8px;border-radius:99px;border:1px solid var(--c2);background:var(--t);color:var(--d);margin:0 4px 4px 0}
+.sci-chip.sky{background:#f0f9ff;border-color:#bae6fd;color:#075985}.sci-chip.amb{background:#fffbeb;border-color:#fde68a;color:#92400e}
+.sci-bar{height:12px;border-radius:99px;background:#e2e8f0;overflow:hidden}.sci-bar>i{display:block;height:100%;background:linear-gradient(90deg,var(--c),var(--c2))}.sci-bar.thick{height:16px}
+.sci-tbl{width:100%;border-collapse:collapse;font-size:14px}.sci-tbl th,.sci-tbl td{padding:6px 5px;border-bottom:1px solid #e2e8f0;text-align:left;vertical-align:top}.sci-tbl tr.sci-click{cursor:pointer}.sci-tbl tr.sci-click:hover{background:var(--t)}
+.sci-al{display:inline-block;min-width:44px;text-align:center;font-weight:700;border-radius:10px;padding:2px 8px;color:#fff}
+.sci-badge{display:flex;gap:8px;align-items:center;padding:8px;border:1px solid #e2e8f0;border-radius:12px;font-size:13px}.sci-badge.off{opacity:.4;filter:grayscale(1)}.sci-badge b{font-size:22px;font-weight:400}
+.sci-msg{font-size:13px;padding:8px 10px;border-radius:10px;margin:6px 0;display:none}.sci-msg.err{display:block;background:#fff1f2;color:#9f1239;border:1px solid #fecdd3}.sci-msg.okk{display:block;background:#ecfdf5;color:#065f46;border:1px solid #a7f3d0}
+.sci-two{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:560px){.sci-two{grid-template-columns:1fr}}
+details.sci-card summary{cursor:pointer;margin:0;list-style:none}details.sci-card summary::-webkit-details-marker{display:none}details.sci-card[open] summary{margin-bottom:8px}
+#sciToast{position:fixed;left:50%;transform:translateX(-50%);bottom:100px;background:#0f172a;color:#fff;font-size:13px;padding:9px 14px;border-radius:12px;z-index:95;display:none;max-width:90%}
+/* ===== header ===== */
+#sciHdr{position:fixed;top:0;left:0;right:0;height:60px;z-index:50;display:none;align-items:center;justify-content:space-between;padding:0 18px;background:#1e1b4b;color:#fff;box-shadow:0 4px 16px -6px rgba(0,0,0,.5)}
+.sci-logo{display:flex;align-items:center;gap:8px;font:700 19px 'Lexend',sans-serif}.sci-logo span{font-size:26px}
+.sci-pills{display:flex;align-items:center;gap:8px}.sci-pill{background:rgba(255,255,255,.14);border-radius:99px;padding:6px 12px;font:600 13px 'Lexend',sans-serif;white-space:nowrap}
+.sci-sync{font-size:11px;padding:2px 8px;border-radius:99px;border:1px solid rgba(255,255,255,.25);background:transparent;color:#c7d2fe}
+.sci-sync.warn{background:#fde047;color:#713f12;border-color:#fde047}
+.sci-gearb{font-size:20px;background:rgba(255,255,255,.14);border:0;border-radius:50%;width:38px;height:38px;cursor:pointer;color:#fff}
+#sciGear{display:none;position:fixed;right:12px;top:64px;z-index:60;background:#fff;color:#0f172a;border-radius:16px;padding:14px;box-shadow:0 12px 30px -8px rgba(0,0,0,.4)}
+/* ===== page title ===== */
+.sci-top{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:4px 2px 12px}
+.sci-tt{border-left:6px solid var(--c);padding-left:12px}.sci-top .sci-h{font-size:26px;color:var(--d);margin:0}.sci-top .sci-sub{color:#64748b}
+.sci-back{font:600 14px 'Lexend',sans-serif;background:#fff;color:var(--d);border:2px solid var(--c2);border-radius:99px;padding:8px 16px;cursor:pointer;box-shadow:0 3px 0 var(--c2);white-space:nowrap}
+.sci-sec{font:700 18px 'Lexend',sans-serif;color:#312e81;margin:6px 4px 10px;display:flex;align-items:center;gap:10px}.sci-sec:after{content:'';flex:1;height:3px;border-radius:3px;background:linear-gradient(90deg,#c7d2fe,transparent)}
+#sciOT{max-width:880px;margin:0 auto;padding-top:14px}
+/* ===== hero ===== */
+.sci-hero{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;background:linear-gradient(135deg,#312e81,#6d28d9 55%,#db2777);color:#fff;border-radius:26px;padding:22px;margin-bottom:16px;box-shadow:0 18px 36px -16px #4c1d95;position:relative;overflow:hidden}
+.sci-hero:before,.sci-hero:after{content:'';position:absolute;border-radius:50%;background:rgba(255,255,255,.07)}.sci-hero:before{width:260px;height:260px;right:-60px;top:-90px}.sci-hero:after{width:160px;height:160px;left:40%;bottom:-80px}
+.sci-hero>*{position:relative;z-index:1;min-width:0}
+.sci-hrow{display:flex;align-items:center;gap:14px;margin-bottom:14px}.sci-mascot{width:64px;height:64px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;font-size:38px;box-shadow:0 5px 0 rgba(0,0,0,.2);flex:none}
+.sci-hi{font-size:28px;font-weight:700}.sci-sub2{font-size:15px;opacity:.92;margin:2px 0 0}
+.sci-cta{display:block;width:100%;font-size:20px;font-weight:700;color:#4c1d95;background:#fde047;border:0;border-radius:18px;padding:18px;cursor:pointer;box-shadow:0 5px 0 #ca8a04;transition:transform .08s}.sci-cta:hover{filter:brightness(1.05)}.sci-cta:active{transform:translateY(3px);box-shadow:0 2px 0 #ca8a04}.sci-cta small{display:block;font-size:12px;font-weight:500;opacity:.8;margin-top:2px}
+.sci-ghost{margin-top:8px;font:inherit;font-size:13px;background:none;border:1px solid rgba(255,255,255,.5);color:#fff;border-radius:12px;padding:6px 12px;cursor:pointer}
+.sci-lv{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:14px;font-size:13px}
+.sci-lv button{font:inherit;font-size:13px;background:rgba(255,255,255,.18);color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:99px;padding:5px 12px;cursor:pointer}.sci-lv button.sel{background:#fff;color:#4c1d95;font-weight:700}
+.sci-lv select{min-width:0;font:inherit;font-size:13px;border-radius:99px;padding:5px 10px;border:1px solid rgba(255,255,255,.5);background:#fff;color:#4c1d95;max-width:100%}
+.sci-hero-side{display:flex;align-items:center;justify-content:center;gap:18px}
+.sci-ring{--p:0;width:130px;height:130px;border-radius:50%;background:conic-gradient(#fde047 calc(var(--p)*1%),rgba(255,255,255,.22) 0);display:flex;align-items:center;justify-content:center;flex:none}
+.sci-ring>div{width:100px;height:100px;border-radius:50%;background:#3b1d8a;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}.sci-ring b{font:700 24px 'Lexend',sans-serif}.sci-ring span{font-size:11px;opacity:.85;max-width:80px;line-height:1.2}
+.sci-mini{display:flex;flex-direction:column;gap:8px;font-size:14px}.sci-mini>div{background:rgba(255,255,255,.16);border-radius:14px;padding:8px 14px}.sci-mini b{font-size:18px}
+/* ===== 4 tiles ===== */
+.sci-steps{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;margin-bottom:16px}
+.sci-step{position:relative;background:var(--t);border:2px solid var(--c2);border-radius:24px;padding:20px 20px 16px 80px;overflow:hidden;box-shadow:0 10px 22px -14px var(--c);color:#0f172a}
+.sci-sn{position:absolute;left:16px;top:16px;width:50px;height:50px;border-radius:50%;background:linear-gradient(135deg,var(--c),var(--c2));color:#fff;font:700 24px 'Lexend',sans-serif;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 0 var(--d)}
+.sci-sh{font-size:22px;font-weight:700;color:var(--d)}.sci-sd{font-size:14px;color:#475569;margin:2px 0 10px}
+.sci-bgico{position:absolute;right:10px;bottom:-8px;font-size:84px;opacity:.14;pointer-events:none}
+.sci-meta{display:inline-block;font-size:12px;font-weight:600;background:#fff;color:var(--d);border:1px solid var(--c2);border-radius:99px;padding:3px 10px;margin-bottom:10px}
+.sci-rec{font:600 11px 'Lexend',sans-serif;background:#fde047;color:#713f12;border-radius:99px;padding:3px 9px;margin-left:6px;vertical-align:middle}
+.sci-step .sci-btn{background:#fff;border-color:var(--c2);box-shadow:0 3px 0 var(--c2)}.sci-step .sci-btn.pri{background:var(--c);border-color:var(--d);box-shadow:0 3px 0 var(--d)}
+/* ===== exercise ===== */
+.sci-qh{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px;font-size:14px}.sci-qn{margin-left:auto;font-size:15px;color:#475569}
+.sci-pill2{background:#fef9c3;border:1px solid #fde047;color:#713f12;border-radius:99px;padding:3px 12px;font-weight:700}
+.sci-clk{background:#0f172a;color:#fff;border-radius:99px;padding:4px 14px;font-weight:700}#sciClock.low{color:#f87171;animation:scip 1s infinite}
+.sci-q{background:linear-gradient(135deg,var(--c),var(--c2));color:#fff;border-radius:20px;padding:20px 22px;line-height:1.6;font-weight:700;margin:2px 0 16px;box-shadow:0 8px 0 var(--d);font-family:'Lexend','Plus Jakarta Sans',sans-serif;font-size:19px}
+.sci-opts{display:grid;grid-template-columns:1fr;gap:12px}
+.sci-opt{display:block;position:relative;width:100%;text-align:left;font:inherit;font-size:17px;line-height:1.5;padding:18px 16px 18px 60px;min-height:72px;border:2px solid #cbd5e1;border-radius:16px;background:#fff;color:#0f172a;cursor:pointer;box-shadow:0 3px 0 #e2e8f0;transition:transform .08s}
+.sci-opt:hover:not([disabled]){border-color:var(--c);background:var(--t);transform:translateY(-1px)}
+.sci-opt b:first-child{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:30px;height:30px;border-radius:50%;background:var(--t);color:var(--d);display:inline-flex;align-items:center;justify-content:center;font-weight:700}
+.sci-opt.ok{background:#ecfdf5;border-color:#10b981;box-shadow:0 0 0 2px #6ee7b7;animation:scipop .4s}.sci-opt.bad{background:#fff1f2;border-color:#fb7185;animation:scishake .4s}.sci-opt.pick{background:#e0f2fe;border-color:#38bdf8}
+.sci-fb{margin:16px 0 0!important;border-width:3px!important}.sci-fb.good{background:#ecfdf5;border-color:#34d399!important}.sci-fb.oops{background:#fff7ed;border-color:#fdba74!important}
+.sci-cele{background:linear-gradient(180deg,#fefce8,#fff);text-align:center}.sci-stars{font-size:54px;letter-spacing:6px;animation:scipop .8s}.sci-msg2{font:700 24px 'Lexend',sans-serif;color:var(--d);margin-bottom:4px}
+@keyframes scipop{0%{transform:scale(1)}50%{transform:scale(1.04)}100%{transform:scale(1)}}@keyframes scishake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}@keyframes scip{50%{opacity:.5}}
+.sci-fig{margin-bottom:12px}.sci-fig figure.ph{margin:0 auto 10px}
+/* ===== bottom nav ===== */
+#sciNav{position:fixed;left:0;right:0;bottom:0;z-index:45;background:#fff;box-shadow:0 -6px 20px -10px rgba(15,23,42,.35);border-radius:22px 22px 0 0;display:none;justify-content:space-around;padding:8px 4px calc(8px + env(safe-area-inset-bottom))}
+#sciNav button{flex:1;border:0;background:none;font:inherit;font-size:12px;font-weight:600;color:#475569;padding:4px 2px;border-radius:12px;cursor:pointer;font-family:'Lexend',sans-serif}
+#sciNav button b{display:block;font-size:24px;font-weight:400;margin-bottom:2px}
+#sciNav button.on{background:#e0e7ff;color:#3730a3}
+#sciNav button[data-go=learn].on{background:#dbeafe;color:#1e40af}#sciNav button[data-go=practise].on{background:#d1fae5;color:#065f46}#sciNav button[data-go=test].on{background:#ffedd5;color:#9a3412}#sciNav button[data-go=review].on{background:#ede9fe;color:#5b21b6}#sciNav button[data-go=records].on{background:#ccfbf1;color:#115e59}
+/* ===== word popup ===== */
+#sciHint{position:fixed;z-index:95;display:none;font:inherit;font-size:12px;background:#1e1b4b;color:#fff;border:0;border-radius:10px;padding:5px 10px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+#sciWM{position:fixed;inset:0;z-index:100;background:rgba(15,23,42,.45);display:none;align-items:center;justify-content:center;padding:12px}
+.sci-wmc{background:#fff;color:#0f172a;border-radius:20px;padding:16px;max-width:520px;width:100%;max-height:88vh;overflow:auto;font-size:15px}
+.sci-wmb{border:1px solid #e2e8f0;border-radius:12px;padding:10px;margin-top:8px;font-size:14.5px;line-height:1.6}
+/* ===== wide layout ===== */
+@media(min-width:900px){
+ #sciView{padding:84px 32px 100px}.sci-wrap{max-width:1180px}.sci-narrow{max-width:980px}
+ .sci-card{padding:20px}.sci-h{font-size:19px}.sci-top .sci-h{font-size:30px}
+ .sci-steps{grid-template-columns:1fr 1fr}.sci-hero{grid-template-columns:minmax(0,1fr) auto;padding:30px 34px}.sci-hero-side{flex-direction:column}.sci-hi{font-size:32px}
+ .sci-opts{grid-template-columns:1fr 1fr}.sci-q{padding:26px 30px;font-size:21px}
+ #sciNav{justify-content:center;gap:6px}#sciNav button{flex:0 1 150px}
+}
+@media(max-width:600px){#sciHdr{padding:0 10px}.sci-logo b{display:none}#sciHdr .sci-sync:not(.warn){display:none}.sci-pill{padding:5px 9px;font-size:12px}.sci-hi{font-size:23px}.sci-step{padding-left:70px}.sci-qn{width:100%;margin:0}#sciNav button{font-size:10.5px}#sciNav button b{font-size:21px}.sci-top .sci-h{font-size:21px}}
+/* ===== ORIGINAL SCREENS restyled with CSS only (Learn / Practise / Review pages) ===== */
+body.sci-on{background:linear-gradient(180deg,var(--t) 0,#fff 480px)!important}
+body.sci-on .panel{border:2px solid #e8edf5;border-radius:22px;box-shadow:0 6px 16px -10px rgba(15,23,42,.25);background:#fff;color:#0f172a}
+body.sci-on .panel h1,body.sci-on .panel h2,body.sci-on .panel h3{font-family:'Lexend',sans-serif;color:var(--d)}
+body.sci-on .btn{border-radius:14px;border:2px solid #cbd5e1;box-shadow:0 3px 0 #cbd5e1;font-family:'Lexend',sans-serif;font-weight:500}
+body.sci-on .btn:active{transform:translateY(2px);box-shadow:0 1px 0 #cbd5e1}
+body.sci-on .btn-go,body.sci-on .btn-sci{background:var(--c);border-color:var(--d);box-shadow:0 3px 0 var(--d);color:#fff}
+body.sci-on .btn-quiet{border-color:transparent;box-shadow:none;background:none;color:#475569}
+body.sci-on .label{color:var(--d)}
+body.sci-on .stem{background:linear-gradient(135deg,var(--c),var(--c2));color:#fff;border-radius:20px;padding:20px 22px;line-height:1.7;font-weight:700;box-shadow:0 8px 0 var(--d);font-family:'Lexend','Plus Jakarta Sans',sans-serif;max-width:none}
+body.sci-on .stem .w.on{background:#fde047;color:#422006}
+body.sci-on .stem .w.trap{color:#fef08a;text-decoration-color:#fecaca}
+body.sci-on .opts{grid-template-columns:1fr;gap:12px}
+@media(min-width:900px){body.sci-on .opts{grid-template-columns:1fr 1fr}}
+body.sci-on .opt{border-width:2px;border-radius:16px;background:#fff;box-shadow:0 3px 0 #e2e8f0}
+body.sci-on .opt .pick{font-size:1.1rem;min-height:68px;padding:14px 0}
+body.sci-on .opt .letter{font-weight:700;color:var(--d)}
+body.sci-on .opt.sel{border-color:var(--c);background:var(--t)}
+body.sci-on .opt.right{background:#ecfdf5;border-color:#10b981;animation:scipop .4s}body.sci-on .opt.wrong{background:#fff1f2;border-color:#fb7185;animation:scishake .4s}
+body.sci-on .feedback{border-width:3px;border-radius:22px}
+body.sci-on .chip{border-color:var(--c2)}
+body.sci-on .toast{bottom:104px}
+body.sci-on .overlay{z-index:80}
+/* ===== END ADD-ON (SCI) STYLES ===== */
+</style>
+<script id="sci-addon">
+/* ===== ADD-ON (SCI) SCRIPT: sits on top of the original app; original code is untouched ===== */
+(function () {
+'use strict';
+const CF0 = window.SCI_CONFIG || {}, CF1 = window.SB_CONFIG || {};
+const SB_URL = String(CF0.SUPABASE_URL || CF1.url || '').replace(/\/+$/, '');
+const SB_KEY = String(CF0.SUPABASE_ANON_KEY || CF1.anonKey || '');
+const CONFIGURED = /^https?:\/\//.test(SB_URL) && SB_KEY.length > 20 && !/YOUR_SUPABASE|PASTE/i.test(SB_URL + SB_KEY);
+const LV = ['p3', 'p4', 'p5'];
+const LVN = { p3: 'Primary 3', p4: 'Primary 4', p5: 'Primary 5', all: 'Mixed P3–P5' };
+const MODE_LBL = { l1: 'Level 1 MCQ', l2: 'Level 2 MCQ', ws: 'Worksheet MCQ', review: 'Error-log review', redo: 'Redo mistakes', mock: 'Timed mock test', written: 'Written answers' };
+const MOCK_N = 20, MOCK_SEC = 1800;
+const AL_COL = ['', '#047857', '#059669', '#10b981', '#65a30d', '#ca8a04', '#ea580c', '#dc2626', '#9f1239'];
+const TABS = [['home', '🏠', 'Home'], ['learn', '📘', 'Learn'], ['practise', '🎮', 'Practise'], ['test', '⏱️', 'Test'], ['review', '🔁', 'Review'], ['records', '📊', 'Records']];
+
+/* ---------- helpers ---------- */
+const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const LS = {
+  get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} },
+  del(k) { try { localStorage.removeItem(k); } catch (e) {} }
+};
+const K = { sess: 'sci_session', last: 'sci_lastname', owner: 'sci_owner', q: u => 'sci_q_' + u, c: u => 'sci_c_' + u, p: u => 'sci_p_' + u, s: u => 'sci_s_' + u, d: u => 'sci_d_' + u, sd: u => 'sci_sd_' + u, st: u => 'sci_st_' + u };
+const shuf = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const uuid = () => (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : 'c' + Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
+const slug = n => String(n).toLowerCase().normalize('NFKD').replace(/[^a-z0-9]/g, '') || ('x' + Array.from(String(n)).map(c => c.charCodeAt(0).toString(16)).join('').slice(0, 20));
+const sgDay = d => new Date(d).toLocaleDateString('en-CA', { timeZone: 'Asia/Singapore' });
+const fmtDT = d => new Date(d).toLocaleString('en-GB', { timeZone: 'Asia/Singapore', day: '2-digit', month: '2-digit', year: '2-digit', hour: '2-digit', minute: '2-digit', hour12: false });
+const alFromPct = p => p >= 90 ? 1 : p >= 85 ? 2 : p >= 80 ? 3 : p >= 75 ? 4 : p >= 65 ? 5 : p >= 45 ? 6 : p >= 20 ? 7 : 8;
+const alChip = al => `<span class="sci-al" style="background:${AL_COL[al]}">AL${al}</span>`;
+const short = (s, n) => { s = String(s || '').replace(/\s+/g, ' ').trim(); return s.length > n ? s.slice(0, n - 1) + '…' : s; };
+function toast(m) { const t = $('sciToast'); t.textContent = m; t.style.display = 'block'; clearTimeout(toast.t); toast.t = setTimeout(() => t.style.display = 'none', 2800); }
+async function sha(s) {
+  try { const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)); return Array.from(new Uint8Array(b)).map(x => x.toString(16).padStart(2, '0')).join(''); }
+  catch (e) { let h = 5381; for (const c of s) h = ((h << 5) + h + c.charCodeAt(0)) | 0; return 'x' + (h >>> 0).toString(16); }
+}
+/* chapters + questions (read from the original app's own data) */
+const chById = id => CHAPTERS.find(c => c.id === id);
+const chLevel = id => String(id || '').slice(0, 2);
+const chTitle = id => { const c = chById(id); return c ? 'P' + c.TOPIC.level.replace(/\D/g, '') + ' Ch' + c.no + ' · ' + c.TOPIC.title : String(id || ''); };
+let QM = null;
+function qmap() { if (QM) return QM; QM = new Map(); CHAPTERS.forEach(c => c.MCQ.forEach(q => { if (!QM.has(q.id)) QM.set(q.id, { q, ch: c.id }); })); return QM; }
+const qOf = id => qmap().get(id);
+const curCh = () => CH.id;
+const curLevel = () => chLevel(CH.id);
+
+/* ---------- state ---------- */
+const P = { session: null, profile: null, attempts: [], queue: [], dead: [], view: 'login', S: null, res: null, flushing: false, installEvt: null, parentOK: false, recLevel: null, fails: 0, lockUntil: 0, pass: false, stateDirty: false, scope: 'chapter' };
+
+/* ---------- Supabase over plain fetch ---------- */
+async function http(path, o) {
+  o = o || {}; const ctl = new AbortController(); const tm = setTimeout(() => ctl.abort(), o.timeout || 15000);
+  try {
+    const h = Object.assign({ apikey: SB_KEY, 'Content-Type': 'application/json' }, o.token ? { Authorization: 'Bearer ' + o.token } : {}, o.headers || {});
+    const r = await fetch(SB_URL + path, { method: o.method || 'GET', headers: h, body: o.body ? JSON.stringify(o.body) : undefined, signal: ctl.signal });
+    const txt = await r.text(); let data = null; try { data = txt ? JSON.parse(txt) : null; } catch (e) { data = txt; }
+    return { ok: r.ok, status: r.status, data };
+  } catch (e) { return { ok: false, status: 0, net: true, data: null }; } finally { clearTimeout(tm); }
+}
+const emailFor = n => 'sci.' + slug(n) + '@sci-learner.app';
+const pwFor = pin => 'sci-' + pin + '-sg';
+function saveSession(d, name) {
+  P.session = { access_token: d.access_token, refresh_token: d.refresh_token, expires_at: Math.floor(Date.now() / 1000) + (d.expires_in || 3600), uid: (d.user && d.user.id) || (P.session && P.session.uid), name: name || (P.session && P.session.name) || '' };
+  LS.set(K.sess, P.session);
+}
+async function refreshTok() {
+  if (!P.session || !P.session.refresh_token) return false;
+  const r = await http('/auth/v1/token?grant_type=refresh_token', { method: 'POST', body: { refresh_token: P.session.refresh_token } });
+  if (r.ok && r.data && r.data.access_token) { saveSession(r.data); return true; }
+  if (r.status === 400 || r.status === 401) { P.session.expired = true; LS.set(K.sess, P.session); }
+  return false;
+}
+async function rest(path, o) {
+  if (!P.session || P.session.expired) return { ok: false, status: 401, authFail: true };
+  if (P.session.expires_at - 60 < Date.now() / 1000) await refreshTok();
+  if (!P.session || P.session.expired) return { ok: false, status: 401, authFail: true };
+  let r = await http('/rest/v1/' + path, Object.assign({}, o, { token: P.session.access_token }));
+  if (r.status === 401 && await refreshTok()) r = await http('/rest/v1/' + path, Object.assign({}, o, { token: P.session.access_token }));
+  if (r.status === 401) r.authFail = true;
+  return r;
+}
+
+/* ---------- local stores + offline queue ---------- */
+const uid = () => P.session && P.session.uid;
+const saveQueue = () => LS.set(K.q(uid()), P.queue);
+const saveCache = () => LS.set(K.c(uid()), P.attempts);
+const saveProf = () => LS.set(K.p(uid()), P.profile);
+const saveDead = () => LS.set(K.d(uid()), P.dead);
+const localAt = () => { try { return +(localStorage.getItem(LS_KEY + '-at') || 0); } catch (e) { return 0; } };
+const xpOf = () => (P.attempts || []).reduce((a, x) => a + (x.mode === 'written' ? 0 : (x.correct || 0)), 0) * 10;
+function setHdr() {
+  try { const x = xpOf(); $('sciStr').textContent = '🔥 ' + streakInfo(); $('sciXp').textContent = '⭐ ' + x + ' XP · Lv ' + (1 + Math.floor(x / 200)); $('sciGear').style.display = 'none'; } catch (e) {}
+}
+function setSync() {
+  const el = $('sciSync'); if (!el) return;
+  const n = P.queue.length + (P.stateDirty ? 1 : 0);
+  let t = '☁️ Saved';
+  if (P.session && P.session.expired) t = '🔒 Log in again (' + n + ' waiting)';
+  else if (!navigator.onLine) t = '📴 Offline' + (n ? ' · ' + n + ' waiting' : '');
+  else if (n) t = '⏳ ' + n + ' waiting';
+  el.textContent = t; el.classList.toggle('warn', t.indexOf('Saved') < 0);
+}
+async function flushQueue() {
+  if (P.flushing || !P.session || P.session.expired || !CONFIGURED) { setSync(); return; }
+  if (!navigator.onLine) { setSync(); return; }
+  P.flushing = true;
+  try {
+    while (P.queue.length) {
+      const it = P.queue[0]; let r;
+      if (it.t === 'attempt') r = await rest('sci_attempts?on_conflict=user_id,client_id', { method: 'POST', body: [it.row], headers: { Prefer: 'resolution=ignore-duplicates,return=minimal' } });
+      else if (it.t === 'profile') r = await rest('sci_profiles?user_id=eq.' + uid(), { method: 'PATCH', body: it.patch, headers: { Prefer: 'return=minimal' } });
+      else if (it.t === 'profile_new') r = await rest('sci_profiles?on_conflict=user_id', { method: 'POST', body: [it.row], headers: { Prefer: 'resolution=merge-duplicates,return=minimal' } });
+      else { P.queue.shift(); continue; }
+      if (r.ok) { P.queue.shift(); saveQueue(); }
+      else if (r.net || r.authFail || r.status >= 500 || r.status === 429) break;
+      else { it.err = r.status; P.dead.push(it); P.queue.shift(); saveQueue(); saveDead(); }
+    }
+    if (!P.queue.length && P.stateDirty) {
+      const at = localAt() || Date.now();
+      const r = await rest('sci_profiles?user_id=eq.' + uid(), { method: 'PATCH', body: { app_state: S, app_state_at: at }, headers: { Prefer: 'return=minimal' } });
+      if (r.ok) { P.stateDirty = false; LS.del(K.sd(uid())); }
+    }
+  } finally { P.flushing = false; setSync(); }
+}
+function queueProfile(patch) {
+  Object.assign(P.profile, patch); saveProf();
+  const ex = P.queue.find(i => i.t === 'profile'), pn = P.queue.find(i => i.t === 'profile_new');
+  if (pn) Object.assign(pn.row, patch); else if (ex) Object.assign(ex.patch, patch); else P.queue.push({ t: 'profile', patch: Object.assign({}, patch) });
+  saveQueue(); flushQueue();
+}
+function applyRemoteState(st, at) {
+  S = Object.assign(blankState(), st); try { setChapter(S.chapter); } catch (e) { setChapter('p3-c1'); }
+  try { localStorage.setItem(LS_KEY, JSON.stringify(S)); localStorage.setItem(LS_KEY + '-at', String(at)); } catch (e) {}
+}
+async function pullAll() {
+  if (!CONFIGURED || !P.session || P.session.expired || !navigator.onLine) return false;
+  const pr = await rest('sci_profiles?select=*');
+  if (pr.ok && Array.isArray(pr.data)) {
+    if (pr.data[0]) {
+      const row = pr.data[0], keepPending = P.queue.find(i => i.t === 'profile');
+      const rAt = +row.app_state_at || 0;
+      if (row.app_state && rAt > localAt() && !P.stateDirty) applyRemoteState(row.app_state, rAt);
+      else if (localAt() > rAt) { P.stateDirty = true; LS.set(K.sd(uid()), 1); }
+      delete row.app_state; P.profile = Object.assign({}, row, keepPending ? keepPending.patch : {}); saveProf();
+    } else if (P.profile) { P.queue.unshift({ t: 'profile_new', row: { display_name: P.profile.display_name, level: P.profile.level, daily_goal: P.profile.daily_goal || 10 } }); saveQueue(); P.stateDirty = true; }
+  }
+  let all = [], fail = false;
+  for (let off = 0; off < 20000; off += 1000) {
+    const r = await rest('sci_attempts?select=*&order=finished_at.asc', { headers: { 'Range-Unit': 'items', Range: off + '-' + (off + 999) } });
+    if (!r.ok || !Array.isArray(r.data)) { fail = true; break; }
+    all = all.concat(r.data); if (r.data.length < 1000) break;
+  }
+  if (!fail) {
+    const m = new Map(); all.forEach(a => m.set(a.client_id, a));
+    P.queue.filter(i => i.t === 'attempt').forEach(i => { if (!m.has(i.row.client_id)) m.set(i.row.client_id, i.row); });
+    P.attempts = Array.from(m.values()).sort((a, b) => new Date(a.finished_at) - new Date(b.finished_at)); saveCache();
+  }
+  return !fail;
+}
+function addAttempt(row) { P.attempts.push(row); saveCache(); P.queue.push({ t: 'attempt', row }); saveQueue(); flushQueue(); }
+
+/* ---------- derived stats ---------- */
+const lvAttempts = lv => P.attempts.filter(a => a.level === lv);
+function streakInfo() {
+  const days = new Set(P.attempts.map(a => sgDay(a.finished_at)));
+  let d = new Date(sgDay(new Date()) + 'T00:00:00Z'), n = 0;
+  if (!days.has(d.toISOString().slice(0, 10))) d = new Date(d.getTime() - 864e5);
+  while (days.has(d.toISOString().slice(0, 10))) { n++; d = new Date(d.getTime() - 864e5); }
+  return n;
+}
+const todayDone = () => { const t = sgDay(new Date()); return P.attempts.filter(a => sgDay(a.finished_at) === t).reduce((s, a) => s + (a.mode === 'written' ? 0 : a.total), 0); };
+function itemsOf(list) { const o = []; list.forEach(a => (a.details || []).forEach(i => o.push(Object.assign({ at: a.finished_at, mode: a.mode }, i)))); return o; }
+function weakIds() {
+  const last = {};
+  itemsOf(P.attempts.filter(a => a.mode !== 'written').slice().sort((a, b) => new Date(a.finished_at) - new Date(b.finished_at))).forEach(i => { last[i.id] = i.ok; });
+  const ids = new Set(Object.keys(last).filter(k => !last[k]));
+  try { Object.values(S.errorLog || {}).forEach(e => { if (!e.mastered && !(e.qid in last && last[e.qid])) ids.add(e.qid); }); } catch (e) {}
+  return Array.from(ids).filter(id => qOf(id)).map(id => ({ id, ch: qOf(id).ch }));
+}
+function computeBadges() {
+  const A = P.attempts, tot = A.filter(a => a.mode !== 'written').reduce((s, a) => s + a.total, 0), st = streakInfo();
+  const okIds = new Set(itemsOf(A).filter(i => i.ok && i.mode !== 'written').map(i => i.id));
+  const big = A.filter(a => a.total >= 10 && a.mode !== 'written');
+  const retryUp = A.some(a => a.is_retry && A.some(o => o.client_id === a.retry_of && a.score_pct > o.score_pct));
+  return [
+    { i: '🌱', l: 'First Step', d: 'Finish 1 attempt', g: A.length >= 1 },
+    { i: '🔥', l: '3-Day Streak', d: '3 days in a row', g: st >= 3 },
+    { i: '🌋', l: '7-Day Streak', d: '7 days in a row', g: st >= 7 },
+    { i: '🏆', l: '14-Day Streak', d: '14 days in a row', g: st >= 14 },
+    { i: '📚', l: '100 Questions', d: 'Answer 100 questions', g: tot >= 100 },
+    { i: '🎓', l: '500 Questions', d: 'Answer 500 questions', g: tot >= 500 },
+    { i: '🎯', l: 'AL1 Score', d: '90%+ (10 or more questions)', g: big.some(a => a.score_pct >= 90) },
+    { i: '💯', l: 'Full Marks', d: '100% (10 or more questions)', g: big.some(a => a.score_pct >= 100) },
+    { i: '⚡', l: 'Fast & Accurate', d: 'Under 8s each, 80%+', g: big.some(a => a.avg_ms > 0 && a.avg_ms < 8000 && a.score_pct >= 80) },
+    { i: '📝', l: 'Mock Champion', d: 'Mock test AL3 or better', g: A.some(a => a.mode === 'mock' && a.al <= 3) },
+    { i: '🔁', l: 'Never Give Up', d: 'Retry and score higher', g: retryUp },
+    { i: '🧭', l: 'Explorer', d: '50 different questions right', g: okIds.size >= 50 }
+  ];
+}
+function mkRow(o) {
+  const total = o.items.length, correct = o.items.reduce((s, i) => s + (o.marks ? (i.got || 0) : (i.ok ? 1 : 0)), 0), tot2 = o.marks ? o.items.reduce((s, i) => s + (i.max || 0), 0) : total;
+  const pct = tot2 ? Math.round(correct / tot2 * 10000) / 100 : 0, sumMs = o.items.reduce((s, i) => s + (i.ms || 0), 0), answered = o.items.filter(i => i.chosen !== null && i.chosen !== undefined || o.marks || i.ms > 0).length || 1;
+  const fin = Date.now();
+  return { client_id: uuid(), level: o.level, mode: o.mode, chapter: o.chapter || null, scope: o.scope || 'chapter', started_at: new Date(o.startedAt || fin - sumMs).toISOString(), finished_at: new Date(fin).toISOString(), total: tot2, correct, score_pct: pct, al: alFromPct(pct), duration_sec: Math.round(sumMs / 1000), avg_ms: Math.round(sumMs / answered), is_retry: !!o.retryOf, retry_of: o.retryOf || null, timed_out: !!o.timedOut, details: o.items };
+}
+
+/* ---------- own quiz (timed mock + redo mistakes) ---------- */
+function stepOf(d) { const e = qOf(d.id); return { id: d.id, ch: d.ch, ord: shuf(Array.from({ length: e.q.opts.length }, (_, i) => i)) }; }
+function startSession(mode, defs, retryOf, scope) {
+  const level = defs.every(d => chLevel(d.ch) === chLevel(defs[0].ch)) ? chLevel(defs[0].ch) : 'all';
+  P.S = { mode, level, scope: scope || 'chapter', chapter: scope && scope !== 'all' ? scope : (mode === 'mock' ? 'all' : 'mixed'), steps: defs.map(stepOf), si: 0, items: [], total: defs.length, startedAt: Date.now(), t0: Date.now(), retryOf: retryOf || null, deadline: mode === 'mock' ? Date.now() + MOCK_SEC * 1000 : 0, chosen: null };
+  saveSess(); show('quiz');
+}
+const saveSess = () => { if (P.S && uid()) LS.set(K.s(uid()), P.S); };
+function clearSess() { P.S = null; if (uid()) LS.del(K.s(uid())); }
+function answer(i) {
+  const S1 = P.S, st = S1.steps[S1.si]; if (S1.chosen != null) return;
+  const e = qOf(st.id), q = e.q, ans = st.ord.indexOf(q.a), ok = i === ans, ms = Date.now() - S1.t0;
+  S1.items.push({ id: st.id, ch: st.ch, ok: ok ? 1 : 0, ms: Math.max(0, Math.min(600000, Math.round(ms))), chosen: String(q.opts[st.ord[i]]).slice(0, 300), answer: String(q.opts[q.a]).slice(0, 300) });
+  S1.chosen = i; S1.lastOk = ok; S1.lastMs = ms; saveSess();
+  if (S1.mode === 'mock') { renderQuiz(); setTimeout(() => { if (P.S === S1 && S1.chosen === i) nextStep(); }, 350); } else renderQuiz();
+}
+function nextStep() { const S1 = P.S; S1.si++; S1.chosen = null; S1.t0 = Date.now(); if (S1.si >= S1.steps.length) return finishSession(false); saveSess(); renderQuiz(); }
+function finishSession(timedOut) {
+  const S1 = P.S; if (!S1) return;
+  if (timedOut) S1.steps.slice(S1.chosen != null ? S1.si + 1 : S1.si).forEach(st => { const q = qOf(st.id).q; S1.items.push({ id: st.id, ch: st.ch, ok: 0, ms: 0, chosen: null, answer: String(q.opts[q.a]).slice(0, 300) }); });
+  const row = mkRow({ level: S1.level, mode: S1.mode, chapter: S1.chapter, scope: S1.scope, items: S1.items, startedAt: S1.startedAt, retryOf: S1.retryOf, timedOut });
+  row.total = S1.total; row.score_pct = Math.round(row.correct / row.total * 10000) / 100; row.al = alFromPct(row.score_pct);
+  addAttempt(row); P.res = { row, defs: S1.steps.map(s => ({ id: s.id, ch: s.ch })), scope: S1.scope }; clearSess(); show('result');
+}
+
+/* ---------- hooks on the ORIGINAL practice screens (wrap only; original code unchanged) ---------- */
+(function hookOriginal() {
+  const cm = window.checkMcq, dn = window.renderMcqDone, ao = window.applyOeqResult, rn = window.render, ss = window.saveSoon;
+  if (cm) window.checkMcq = function (q) {
+    const r = cm.apply(this, arguments);
+    try { if (Q && Q.entry && !Q.retry) { Q._sci = Q._sci || []; if (!Q._sci.some(x => x.e === Q.entry)) { const ch = (qOf(q.id) || {}).ch || curCh(); Q._sci.push({ e: Q.entry, id: q.id, ch, ok: Q.entry.ok ? 1 : 0, ms: Math.max(0, Math.min(600000, Math.round(Q.entry.ms || 0))) }); } } } catch (e) {}
+    return r;
+  };
+  if (dn) window.renderMcqDone = function () {
+    const r = dn.apply(this, arguments);
+    try {
+      if (P.session && Q && !Q._saved && Q._sci && Q._sci.length) {
+        Q._saved = true; const items = Q._sci.map(x => ({ id: x.id, ch: x.ch, ok: x.ok, ms: x.ms }));
+        const mode = Q.mode === 1 ? 'l1' : Q.mode === 2 ? 'l2' : Q.mode === 'sap' ? 'ws' : 'review';
+        const lv = items.every(i => chLevel(i.ch) === chLevel(items[0].ch)) ? chLevel(items[0].ch) : 'all';
+        const row = mkRow({ level: lv, mode, chapter: mode === 'review' ? 'mixed' : curCh(), scope: 'chapter', items });
+        addAttempt(row); setHdr(); toast('✅ Score saved: ' + row.correct + '/' + row.total + ' (indicative AL' + row.al + ')');
+      }
+    } catch (e) { console.warn(e); }
+    return r;
+  };
+  if (ao) window.applyOeqResult = function (r2, opt) {
+    const rewrite = !!(O && O.rewrite), q = (OEQ && O) ? OEQ[O.i] : null, secs = O ? Math.round((Date.now() - O.t0)) : 0;
+    const res = ao.apply(this, arguments);
+    try {
+      if (P.session && q && !rewrite && r2 && r2.max) {
+        const row = mkRow({ level: curLevel(), mode: 'written', chapter: curCh(), marks: true, items: [{ id: q.id, ch: curCh(), ok: r2.got === r2.max ? 1 : 0, got: r2.got, max: r2.max, ms: Math.max(0, Math.min(1800000, secs)) }] });
+        addAttempt(row); setHdr();
+      }
+    } catch (e) { console.warn(e); }
+    return res;
+  };
+  if (ss) window.saveSoon = function () {
+    const r = ss.apply(this, arguments);
+    try { if (P.session) { P.stateDirty = true; LS.set(K.sd(uid()), 1); clearTimeout(P.stT); P.stT = setTimeout(flushQueue, 3000); setSync(); } } catch (e) {}
+    return r;
+  };
+  if (rn) window.render = function (opts) {
+    if (!P.session || !P.profile || P.view === 'login') return rn.apply(this, arguments);
+    const HIJ = { dash: 'home', home: 'home', records: 'records', parent: 'parent' }, h = HIJ[view];
+    if (h && !P.pass) { return show(h); }
+    if (!h) P.pass = false;
+    rn.apply(this, arguments); enterOrig();
+  };
+})();
+
+/* ---------- screens ---------- */
+const V = () => $('sciView');
+const SEC = { home: 'home', learn: 'learn', practise: 'practise', test: 'test', review: 'review', records: 'records', parent: 'parent' };
+function secOf(v) {
+  if (v === 'quiz' || v === 'result') { const m = (P.S && P.S.mode) || (P.res && P.res.row.mode); return m === 'mock' ? 'test' : 'review'; }
+  return SEC[v] || 'home';
+}
+function show(v) {
+  P.view = v; P.pass = false; clearInterval(show.tm);
+  try { view = 'dash'; } catch (e) {}
+  setHdr(); const sec = secOf(v);
+  document.body.classList.remove('sci-orig'); document.body.classList.add('sci-ov'); document.body.dataset.sci = sec;
+  const ot = $('sciOT'); if (ot) ot.style.display = 'none';
+  document.querySelectorAll('#sciNav button').forEach(b => b.classList.toggle('on', b.dataset.go === sec));
+  V().style.display = 'block'; V().dataset.sec = sec; V().scrollTop = 0;
+  ({ home: renderHome, learn: renderTab, practise: renderTab, test: renderTab, review: renderTab, quiz: renderQuiz, result: renderResult, records: renderRecords, parent: renderParent })[v](v);
+}
+function origInfo() {
+  const v = view;
+  if (v === 'walk') return ['learn', '🚶 Walkthrough'];
+  if (v === 'notes') return ['learn', '📝 Skeleton notes'];
+  if (v === 'mm') return ['learn', '🧠 Mind map'];
+  if (v === 'mcq') return Q && Q.mode === 'review' ? ['review', '🔁 Error-log review'] : (Q && Q.mode === 'sap' ? ['practise', '📚 Worksheet practice'] : ['practise', '🎮 Level ' + (Q ? Q.mode : '') + ' MCQ']);
+  if (v === 'oeq') return ['practise', '✍️ Written answers'];
+  if (v === 'home' || v === 'dash') return ['home', '📋 Full mission page'];
+  return ['home', '🌙 Today at a glance'];
+}
+function enterOrig() {
+  P.view = 'orig'; V().style.display = 'none'; clearInterval(show.tm);
+  const [sec, title] = origInfo();
+  document.body.classList.remove('sci-ov'); document.body.classList.add('sci-orig'); document.body.dataset.sci = sec;
+  document.querySelectorAll('#sciNav button').forEach(b => b.classList.toggle('on', b.dataset.go === sec));
+  const w = document.querySelector('.wrap'); let ot = $('sciOT');
+  if (!ot) { ot = document.createElement('div'); ot.id = 'sciOT'; w.insertBefore(ot, w.firstChild); }
+  ot.style.display = 'block';
+  ot.innerHTML = `<div class="sci-top"><div class="sci-tt"><div class="sci-h">${title}</div><div class="sci-sub">${esc(nm())} · ${esc(chTitle(curCh()))}</div></div><button class="sci-back" data-back="${sec}">← Hub</button></div>`;
+  window.scrollTo(0, 0);
+}
+const nm = () => String((P.profile && P.profile.display_name) || '').split(/\s+/)[0] || 'Learner';
+const topBar = (t, back) => `<div class="sci-top"><div class="sci-tt"><div class="sci-h">${t}</div><div class="sci-sub">${esc(nm())} · ${esc(LVN[P.recLevel && P.view === 'records' ? P.recLevel : curLevel()] || '')}</div></div>${back === false ? '' : '<button class="sci-back" data-go2="home">← Hub</button>'}</div>`;
+const alNote = () => `<ul class="sci-ul"><li>AL is an <b>indicative estimate only</b> – not an official grade.</li><li>Bands: AL1 90%+ · AL2 85–89 · AL3 80–84 · AL4 75–79 · AL5 65–74 · AL6 45–64 · AL7 20–44 · AL8 below 20.</li><li>The official AL is only given in the PSLE (Primary 6).</li></ul>`;
+
+function topicState() { return S.topics[TOPIC.id] || {}; }
+function ctxBar(cls) {
+  const lv = curLevel(), chs = CHAPTERS.filter(c => chLevel(c.id) === lv);
+  return `<div class="${cls || 'sci-lv'}"><span>Level:</span>${LV.map(l => `<button class="${lv === l ? 'sel' : ''}" data-act="lvl" data-v="${l}">${LVN[l]}</button>`).join('')}<span style="margin-left:6px">Chapter:</span><select data-act="chsel">${chs.map(c => `<option value="${c.id}" ${c.id === curCh() ? 'selected' : ''}>Ch ${c.no} · ${esc(c.TOPIC.title)}</option>`).join('')}</select></div>`;
+}
+function tileHtml(n, rec) {
+  const tp = topicState(), l23 = tp.l1 >= 80 || !!tp.unlock, due = (typeof dueErrors === 'function' ? dueErrors().length : 0), wk = weakIds().length;
+  const nS = MCQ.filter(q => q.sap).length, nO = OEQ.filter(q => q.sap).length, goal = (P.profile && P.profile.daily_goal) || 10, done = todayDone();
+  const tag = k => rec === k ? '<span class="sci-rec">⭐ Recommended today</span>' : '';
+  const mk = P.attempts.filter(x => x.mode === 'mock').map(x => x.score_pct), best = mk.length ? Math.max.apply(null, mk) + '%' : 'not tried yet';
+  const lock = (ok, label, act, extra) => `<button class="sci-btn ${ok ? '' : 'lock'}" data-act="${ok ? act : 'locked'}" ${extra || ''}>${label}${ok ? '' : ' 🔒'}</button>`;
+  if (n === 1) return `<div class="sci-step sec-learn"><span class="sci-bgico">📘</span><div class="sci-sn">1</div><div class="sci-sh">Learn ${tag(1)}</div><div class="sci-sd">Understand the ideas first: concept cards, notes and a mind map.</div><div class="sci-meta">${tp.walk ? 'Walkthrough ✓' : 'Walkthrough not done'} · ${tp.notes ? 'Notes ✓' : 'Notes not done'} · ${tp.mmDone ? 'Mind map ✓' : 'Mind map not done'}</div><div>
+    <button class="sci-btn pri" data-act="walk">🚶 ${tp.walk ? '2-minute recap' : 'Walkthrough'} (${CARDS.length} cards)</button><button class="sci-btn" data-act="notes">📝 Skeleton notes</button><button class="sci-btn" data-act="mm">🧠 Mind map</button></div></div>`;
+  if (n === 2) return `<div class="sci-step sec-practise"><span class="sci-bgico">🎮</span><div class="sci-sn">2</div><div class="sci-sh">Practise ${tag(2)}</div><div class="sci-sd">Answer questions. You see the reason after each one.</div><div class="sci-meta">L1 ${tp.l1 || 0}% · ${l23 ? 'L2 ' + (tp.l2 || 0) + '% · L3 ' + (tp.l3 || 0) + '%' : 'L2 and L3 unlock at 80% in L1'} · Today: ${done}/${goal}</div><div>
+    <button class="sci-btn pri" data-act="${l23 ? 'l2' : 'l1'}">🎯 Level ${l23 ? 2 : 1} MCQ</button>${l23 ? '<button class="sci-btn" data-act="l1">Level 1 MCQ</button>' : ''}${nS ? `<button class="sci-btn" data-act="sapm">📚 Worksheet MCQ (10)</button>` : ''}${lock(l23, '✍️ Written (Level 3)', 'l3')}${nO ? lock(l23 || true, '✍️ Worksheet written (4)', 'sapo') : ''}</div></div>`;
+  if (n === 3) return `<div class="sci-step sec-test"><span class="sci-bgico">⏱️</span><div class="sci-sn">3</div><div class="sci-sh">Test ${tag(3)}</div><div class="sci-sd">Timed mock: ${MOCK_N} mixed MCQs in ${MOCK_SEC / 60} minutes. Answers are shown at the end.</div><div class="sci-meta">Best mock score: ${best}</div><div>
+    <button class="sci-btn pri" data-act="mock" data-v="chapter">📝 This chapter</button><button class="sci-btn" data-act="mock" data-v="all">🌍 All P3–P5 chapters</button></div></div>`;
+  return `<div class="sci-step sec-review"><span class="sci-bgico">🔁</span><div class="sci-sn">4</div><div class="sci-sh">Review &amp; Fix ${tag(4)}</div><div class="sci-sd">Redo your mistakes and see your records.</div><div class="sci-meta">${wk} question${wk === 1 ? '' : 's'} to fix · ${due} due in error log</div><div>
+    <button class="sci-btn pri" data-act="redo">🔁 Redo mistakes (${wk})</button><button class="sci-btn" data-act="errlog">📅 Error-log review (${due})</button><button class="sci-btn" data-go2="records">📊 Records</button></div></div>`;
+}
+function recommended() {
+  const tp = topicState(), goal = (P.profile && P.profile.daily_goal) || 10;
+  if (!tp.walk) return 1; if (todayDone() < goal) return 2; return weakIds().length ? 4 : 3;
+}
+function ctaInfo() {
+  const tp = topicState(), l23 = tp.l1 >= 80 || !!tp.unlock;
+  if (!tp.walk) return ['walk', '🚀 Start: Walkthrough', CARDS.length + ' concept cards · ' + CH.TOPIC.title];
+  return [l23 ? 'l2' : 'l1', '🚀 Start today\'s practice', 'Level ' + (l23 ? 2 : 1) + ' MCQ · 10 questions'];
+}
+function renderHome() {
+  const st = streakInfo(), done = todayDone(), goal = (P.profile && P.profile.daily_goal) || 10, pc = Math.min(100, Math.round(done / goal * 100));
+  const saved = uid() && LS.get(K.s(uid()), null), bd = computeBadges(), got = bd.filter(b => b.g).length, rec = recommended(), cta = ctaInfo();
+  V().innerHTML = `<div class="sci-wrap">
+  <div class="sci-hero"><div><div class="sci-hrow"><div class="sci-mascot">🔬</div><div><div class="sci-hi">Hi, ${esc(nm())}! 👋</div><div class="sci-sub2">Ready for some science today?</div></div></div>
+    ${saved ? `<button class="sci-cta" data-act="resume">▶ Continue: ${esc(MODE_LBL[saved.mode] || saved.mode)} <small>${saved.items.length}/${saved.total} questions done</small></button><button class="sci-ghost" data-act="dropsess">Drop this session</button>` : `<button class="sci-cta" data-act="${cta[0]}">${cta[1]} <small>${esc(cta[2])}</small></button>`}
+    ${ctxBar()}</div>
+   <div class="sci-hero-side"><div class="sci-ring" style="--p:${pc}"><div><b>${done}/${goal}</b><span>today's goal</span></div></div><div class="sci-mini"><div>🔥 <b>${st}</b> day streak</div><div>🏅 <b>${got}/${bd.length}</b> badges</div></div></div></div>
+  <div class="sci-sec">Follow these 4 steps</div><div class="sci-steps">${[1, 2, 3, 4].map(n => tileHtml(n, rec)).join('')}</div>
+  <div class="sci-sec">Your badges</div>
+  <div class="sci-card"><div class="sci-grid">${bd.map(b => `<div class="sci-badge ${b.g ? '' : 'off'}"><b>${b.i}</b><div><div style="font-weight:600">${esc(b.l)}</div><div class="sci-sub">${esc(b.d)}</div></div></div>`).join('')}</div></div>
+  <details class="sci-card"><summary class="sci-h">💡 Tips</summary><ul class="sci-ul"><li>Tap any science word to see its meaning from your concept cards.</li><li>In MCQs, highlight the keywords and cross out a wrong option first.</li><li>Get 80% in Level 1 to unlock Level 2 and Level 3.</li><li>Each level and chapter has its own record.</li><li>Open the app at least once a week so it stays active online.</li></ul></details>
+  <details class="sci-card"><summary class="sci-h">⚙️ Account &amp; install</summary><button class="sci-btn" data-act="install">📲 Install on home screen</button><button class="sci-btn" data-act="origHome">📋 Open the full mission page</button><button class="sci-btn" data-act="logout">🚪 Log out</button>
+    <ul class="sci-ul"><li>Android / Chrome: press Install, or menu ⋮ → Install app.</li><li>iPhone / iPad (Safari): Share button → Add to Home Screen.</li></ul>${alNote()}</details></div>`;
+  setSync();
+}
+function renderTab(v) {
+  const n = { learn: 1, practise: 2, test: 3, review: 4 }[v], T = { learn: '📘 Learn', practise: '🎮 Practise', test: '⏱️ Test', review: '🔁 Review &amp; Fix' }[v];
+  let extra = '';
+  if (v === 'learn') extra = `<div class="sci-card"><div class="sci-h">All chapters</div>${CHAPTERS.filter(c => chLevel(c.id) === curLevel()).map(c => { const t = S.topics[c.TOPIC.id] || {}; return `<div style="display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px solid #e2e8f0"><span>Ch ${c.no} · ${esc(c.TOPIC.title)}</span><span class="sci-sub">${t.walk ? '✓ walkthrough' : 'not started'} · L1 ${t.l1 || 0}%</span></div>`; }).join('')}</div>`;
+  if (v === 'practise') extra = `<div class="sci-card"><ul class="sci-ul"><li>Level 1 first. Score 80% to unlock Level 2 and Level 3.</li><li>Worksheet MCQs come with diagrams. Tap a diagram to zoom.</li><li>Your score is saved with an indicative AL after every set.</li></ul></div>`;
+  if (v === 'test') {
+    const ms = P.attempts.filter(a => a.mode === 'mock').slice(-5).reverse();
+    const sv = uid() && LS.get(K.s(uid()), null);
+    extra = `${sv ? `<div class="sci-card"><button class="sci-btn pri big" data-act="resume">▶ Continue: ${esc(MODE_LBL[sv.mode])} (${sv.items.length}/${sv.total})</button></div>` : ''}<div class="sci-card"><div class="sci-h">Recent mock tests</div>${ms.length ? `<table class="sci-tbl">${ms.map(a => `<tr><td>${fmtDT(a.finished_at)}</td><td>${a.correct}/${a.total} (${a.score_pct}%)</td><td>${alChip(a.al)}</td></tr>`).join('')}</table>` : '<div class="sci-sub">None yet.</div>'}<ul class="sci-ul"><li>${MOCK_N} questions, ${MOCK_SEC / 60} minutes, no answers until the end.</li><li>The timer stops the test when time is up.</li></ul></div>`;
+  }
+  if (v === 'review') extra = `<div class="sci-card"><div class="sci-h">Weakest chapters</div>${weakChapters(itemsOf(P.attempts), 5) || '<div class="sci-sub">Nothing yet. Do some practice first.</div>'}</div>`;
+  V().innerHTML = `<div class="sci-wrap sci-narrow">${topBar(T)}<div class="sci-card">${ctxBar('sci-lvc')}</div><div class="sci-steps" style="grid-template-columns:1fr">${tileHtml(n, 0)}</div>${extra}</div>`;
+  V().querySelectorAll('.sci-lvc button').forEach(b => { b.className = 'sci-btn ' + (b.classList.contains('sel') ? 'sel' : ''); });
+  setSync();
+}
+function figOf(q, ch) { try { return figHtml((chById(ch).Q_ART || {})[q.id]); } catch (e) { return ''; } }
+function renderQuiz() {
+  const S1 = P.S; if (!S1) return show('home');
+  if (S1.deadline && Date.now() >= S1.deadline) return finishSession(true);
+  const st = S1.steps[S1.si], e = qOf(st.id), q = e.q, done = S1.items.length, mock = S1.mode === 'mock', pc = Math.round(done / S1.total * 100), ans = S1.chosen != null, right = st.ord.indexOf(q.a);
+  const tbl = q.table ? `<div class="tbl-wrap"><table class="dtable"><tr>${q.table.head.map(h => `<th>${h}</th>`).join('')}</tr>${q.table.rows.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</table></div>` : '';
+  const opts = st.ord.map((oi, i) => { let c = ''; if (ans && !mock) { if (i === right) c = 'ok'; else if (i === S1.chosen) c = 'bad'; } else if (ans && i === S1.chosen) c = 'pick'; return `<button class="sci-opt ${c}" data-act="ans" data-i="${i}" ${ans ? 'disabled' : ''}><b>${'ABCDEF'[i]}</b> ${esc(q.opts[oi])}</button>`; }).join('');
+  const heads = ['🎉 Great job! Spot on!', '⭐ Well done! Correct!', '👏 Awesome! Keep going!', '🔥 Super! Another one right!'], oops = ['💪 Nearly! Read the right answer below.', '💡 That is okay – we learn from this.', '🌱 You will get it next time!'];
+  const fb = ans && !mock ? `<div class="sci-card sci-fb ${S1.lastOk ? 'good' : 'oops'}"><div style="font-weight:700;margin-bottom:6px">${S1.lastOk ? heads[S1.si % 4] : oops[S1.si % 3]} <span class="sci-sub">· ${(S1.lastMs / 1000).toFixed(1)}s</span></div><div>${S1.lastOk ? '' : '<b>The answer is ' + 'ABCDEF'[right] + '.</b> '}${esc(q.ex || '')}</div><div style="margin-top:10px"><button class="sci-btn pri big" data-act="next">${S1.si + 1 >= S1.steps.length ? 'See results ➔' : 'Next question ➔'}</button></div></div>` : '';
+  V().innerHTML = `<div class="sci-wrap sci-narrow">${topBar(esc(MODE_LBL[S1.mode]))}<div class="sci-card"><div class="sci-qh"><span class="sci-chip">${esc(chTitle(st.ch))}</span><span class="sci-pill2">⭐ ${S1.items.filter(x => x.ok).length}</span>${mock ? '<span class="sci-clk">⏱ <b id="sciClock"></b></span>' : ''}<span class="sci-qn">Question <b>${Math.min(done + 1, S1.total)}</b> / ${S1.total}</span></div><div class="sci-bar thick" style="margin-bottom:14px"><i style="width:${pc}%"></i></div>
+   <div class="sci-fig">${figOf(q, st.ch)}${tbl}</div><div class="sci-q">${esc(q.stem)}</div><div class="sci-opts">${opts}</div>${fb}</div></div>`;
+  setSync(); if (mock) tickClock();
+}
+function tickClock() {
+  clearInterval(show.tm);
+  const f = () => { const S1 = P.S; if (!S1 || P.view !== 'quiz') return clearInterval(show.tm); const left = Math.max(0, Math.round((S1.deadline - Date.now()) / 1000)); const c = $('sciClock'); if (c) { c.textContent = Math.floor(left / 60) + ':' + String(left % 60).padStart(2, '0'); c.className = left < 60 ? 'low' : ''; } if (left <= 0) { clearInterval(show.tm); finishSession(true); } };
+  f(); show.tm = setInterval(f, 500);
+}
+function reviewRows(items) {
+  return `<table class="sci-tbl"><tr><th></th><th>Question</th><th>Your answer</th><th>Correct</th><th>Time</th></tr>${(items || []).map(i => { const e = qOf(i.id); if (i.max) return `<tr><td>${i.ok ? '✅' : '✍️'}</td><td>${esc(e ? short(e.q.stem, 70) : i.id)}</td><td colspan="2">${i.got}/${i.max} marks</td><td>${(i.ms / 60000).toFixed(1)} min</td></tr>`; return `<tr><td>${i.ok ? '✅' : '❌'}</td><td>${esc(e ? short(e.q.stem, 80) : i.id)}</td><td>${esc(i.chosen == null ? '(no answer)' : short(i.chosen, 60))}</td><td>${i.ok ? '' : esc(short(i.answer, 60))}</td><td>${(i.ms / 1000).toFixed(1)}s</td></tr>`; }).join('')}</table>`;
+}
+function renderResult() {
+  const r = P.res; if (!r) return show('home'); const a = r.row, wrong = a.correct < a.total;
+  V().innerHTML = `<div class="sci-wrap sci-narrow">${topBar('🎉 Results')}<div class="sci-card sci-cele"><div class="sci-stars">${a.score_pct >= 90 ? '⭐⭐⭐' : a.score_pct >= 70 ? '⭐⭐☆' : a.score_pct >= 40 ? '⭐☆☆' : '☆☆☆'}</div><div class="sci-msg2">${a.score_pct >= 90 ? 'Outstanding!' : a.score_pct >= 70 ? 'Very good!' : a.score_pct >= 40 ? 'Keep going, you are improving!' : 'Do not give up – try again!'}</div><div class="sci-sub">${esc(MODE_LBL[a.mode] || a.mode)}${a.is_retry ? ' · retry' : ''}${a.timed_out ? ' · time up' : ''}</div><div style="font-size:40px;font-weight:800;color:var(--d)">${a.correct}/${a.total}</div><div style="font-size:18px">${a.score_pct}% ${alChip(a.al)} <span class="sci-sub">(indicative, not an official grade)</span></div><div class="sci-sub" style="margin-top:6px">Average ${(a.avg_ms / 1000).toFixed(1)}s per question · total ${Math.round(a.duration_sec / 60 * 10) / 10} min</div>
+  ${a.is_retry ? '<div class="sci-sub">↻ Retry: your first score stays in Records.</div>' : ''}
+  <div style="margin-top:10px"><button class="sci-btn ${wrong ? '' : 'pri big'}" data-act="retry">↻ Retry (same questions)</button><button class="sci-btn ${wrong ? 'pri big' : ''}" data-act="redo">🔁 Redo mistakes</button><button class="sci-btn" data-go2="records">📊 Records</button><button class="sci-btn" data-go2="home">🏠 Hub</button></div></div>
+  <div class="sci-card"><div class="sci-h">Review</div>${reviewRows(a.details)}</div></div>`;
+  setSync();
+}
+function weakChapters(its, lim) {
+  const m = {}; its.forEach(i => { if (!i.ch || i.max) return; (m[i.ch] = m[i.ch] || { n: 0, ok: 0 }); m[i.ch].n++; m[i.ch].ok += i.ok ? 1 : 0; });
+  const rows = Object.keys(m).map(k => ({ k, n: m[k].n, p: Math.round(m[k].ok / m[k].n * 100) })).sort((a, b) => a.p - b.p).slice(0, lim || 99);
+  return rows.map(r => `<div style="margin-bottom:6px;font-size:12.5px"><div style="display:flex;justify-content:space-between"><span>${esc(chTitle(r.k))}</span><span>${r.p}% (${r.n})</span></div><div class="sci-bar"><i style="width:${r.p}%;${r.p < 60 ? 'background:#f43f5e' : ''}"></i></div></div>`).join('');
+}
+function renderRecords() {
+  const lv = P.recLevel || curLevel(), A = lvAttempts(lv).slice().sort((a, b) => new Date(a.finished_at) - new Date(b.finished_at)), its = itemsOf(A), n = A.length;
+  const q = A.filter(a => a.mode !== 'written'), best = q.length ? Math.max.apply(null, q.map(a => a.score_pct)) : 0, avgMs = its.filter(i => !i.max && i.ms).length ? Math.round(its.filter(i => !i.max && i.ms).reduce((s, i) => s + i.ms, 0) / its.filter(i => !i.max && i.ms).length) : 0;
+  const wk = {}; its.forEach(i => { if (i.max) return; if (!wk[i.id]) wk[i.id] = { n: 0, bad: 0 }; wk[i.id].n++; wk[i.id].bad += i.ok ? 0 : 1; });
+  const worst = Object.keys(wk).filter(k => wk[k].bad && qOf(k)).sort((a, b) => wk[b].bad / wk[b].n - wk[a].bad / wk[a].n || wk[b].bad - wk[a].bad).slice(0, 8);
+  V().innerHTML = `<div class="sci-wrap">${topBar('📊 Records')}<div class="sci-card">${['p3', 'p4', 'p5', 'all'].map(l => `<button class="sci-btn ${l === lv ? 'sel' : ''}" data-act="reclv" data-v="${l}">${LVN[l]} (${lvAttempts(l).length})</button>`).join('')}<button class="sci-btn" data-act="refresh">⟳ Refresh</button>
+  <div class="sci-grid" style="margin-top:8px"><div><div class="sci-sub">Attempts</div><b>${n}</b></div><div><div class="sci-sub">Best score</div><b>${best}%</b></div><div><div class="sci-sub">Latest AL (indicative)</div><b>${n ? alChip(A[n - 1].al) : '-'}</b></div><div><div class="sci-sub">Average time / question</div><b>${(avgMs / 1000).toFixed(1)}s</b></div></div>${alNote()}</div>
+  <div class="sci-card"><div class="sci-h">📈 AL trend (indicative) – ${LVN[lv]}</div>${n ? trend(A) : '<div class="sci-sub">No attempts at this level yet.</div>'}</div>
+  ${its.length ? `<div class="sci-card"><div class="sci-h">🎯 Weak topics</div><div class="sci-two"><div><b style="font-size:13px">By chapter</b>${weakChapters(its) || '<div class="sci-sub">-</div>'}</div><div><b style="font-size:13px">Questions missed most</b>${worst.length ? `<ul class="sci-ul">${worst.map(id => `<li>${esc(short(qOf(id).q.stem, 70))} – wrong ${wk[id].bad} / ${wk[id].n}</li>`).join('')}</ul>` : '<div class="sci-sub">None. Well done! 🎉</div>'}</div></div></div>` : ''}
+  <div class="sci-card"><div class="sci-h">All attempts</div>${n ? `<table class="sci-tbl"><tr><th>Date</th><th>Mode</th><th>Score</th><th>AL</th><th>Avg time</th></tr>${A.slice().reverse().map(a => `<tr class="sci-click" data-act="det" data-v="${esc(a.client_id)}"><td>${fmtDT(a.finished_at)}</td><td>${esc(MODE_LBL[a.mode] || a.mode)}${a.is_retry ? ' ↻' : ''}${a.timed_out ? ' ⏱' : ''}</td><td>${a.correct}/${a.total} (${a.score_pct}%)</td><td>${alChip(a.al)}</td><td>${(a.avg_ms / 1000).toFixed(1)}s</td></tr><tr id="det_${esc(a.client_id)}" style="display:none"><td colspan="5">${reviewRows(a.details)}${a.is_retry ? '<div class="sci-sub">↻ Retry – the original score stays in the records.</div>' : ''}</td></tr>`).join('')}</table>` : '<div class="sci-sub">No records.</div>'}</div></div>`;
+  setSync();
+}
+function trend(A) {
+  const W = 640, H = 220, L = 34, R = 12, T = 12, B = 26, m = A.slice(-40), x = i => L + (m.length === 1 ? (W - L - R) / 2 : i * (W - L - R) / (m.length - 1)), y = al => T + (al - 1) * (H - T - B) / 7;
+  let g = ''; for (let al = 1; al <= 8; al++) g += `<line x1="${L}" x2="${W - R}" y1="${y(al)}" y2="${y(al)}" stroke="#e2e8f0"/><text x="4" y="${y(al) + 4}" font-size="11" fill="#64748b">AL${al}</text>`;
+  const pts = m.map((a, i) => x(i) + ',' + y(a.al)).join(' ');
+  return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;max-width:760px;height:auto;display:block" role="img" aria-label="Indicative AL trend by attempt">${g}<polyline fill="none" stroke="#0d9488" stroke-width="2.5" points="${pts}"/>${m.map((a, i) => `<circle cx="${x(i)}" cy="${y(a.al)}" r="5" fill="${a.is_retry ? '#fff' : AL_COL[a.al]}" stroke="${AL_COL[a.al]}" stroke-width="2.5"><title>${fmtDT(a.finished_at)} · ${a.score_pct}% · AL${a.al}${a.is_retry ? ' (retry)' : ''}</title></circle>`).join('')}<text x="${L}" y="${H - 6}" font-size="10" fill="#64748b">Older</text><text x="${W - R}" y="${H - 6}" font-size="10" fill="#64748b" text-anchor="end">Latest</text></svg><div class="sci-sub">AL1 at the top is best. Hollow circle = retry. Indicative only, not an official grade.</div>`;
+}
+/* ---------- parent view ---------- */
+async function renderParent() {
+  const pr = P.profile || {};
+  if (!P.parentOK) {
+    V().innerHTML = `<div class="sci-wrap">${topBar('👪 Parent area')}<div class="sci-card"><div class="sci-h">${pr.parent_pin_hash ? 'Enter the parent PIN' : 'Set a parent PIN (4–6 digits)'}</div><input id="sciPP" class="sci-in" type="password" inputmode="numeric" maxlength="6" placeholder="Parent PIN" autocomplete="off">${pr.parent_pin_hash ? '' : '<input id="sciPP2" class="sci-in" type="password" inputmode="numeric" maxlength="6" placeholder="Repeat PIN" autocomplete="off">'}<button class="sci-btn pri" data-act="pplogin">${pr.parent_pin_hash ? 'Open' : 'Save PIN'}</button><div id="sciPM" class="sci-msg"></div><ul class="sci-ul"><li>This PIN is separate from the learner's PIN.</li><li>It keeps the learner out of exports and settings. It is not server-level security.</li></ul></div></div>`; return setSync();
+  }
+  const rows = ['p3', 'p4', 'p5', 'all'].map(l => { const a = lvAttempts(l); return `<tr><td>${LVN[l]}</td><td>${a.length}</td><td>${a.length ? Math.max.apply(null, a.map(x => x.score_pct)) + '%' : '-'}</td><td>${a.length ? alChip(a[a.length - 1].al) : '-'}</td></tr>`; }).join('');
+  V().innerHTML = `<div class="sci-wrap">${topBar('👪 Parent area')}<div class="sci-card"><div class="sci-h">Summary (all levels)</div><table class="sci-tbl"><tr><th>Level</th><th>Attempts</th><th>Best</th><th>Latest AL</th></tr>${rows}</table>${alNote()}</div>
+  <div class="sci-card"><div class="sci-h">Export &amp; backup</div><button class="sci-btn" data-act="csvA">⬇ CSV: attempts</button><button class="sci-btn" data-act="csvB">⬇ CSV: answers</button><button class="sci-btn pri" data-act="json">⬇ JSON backup</button><div style="margin-top:8px"><label class="sci-sub">Restore from a JSON backup file:</label><input id="sciRestore" type="file" accept=".json,application/json" class="sci-in"></div><div id="sciPM" class="sci-msg"></div>
+  <ul class="sci-ul"><li>Restore never duplicates records (each has a unique ID) and only adds records to this account.</li><li>Save a JSON backup once a month. The free online database has no automatic backups.</li></ul></div>
+  <div class="sci-card"><div class="sci-h">Settings</div><label class="sci-sub">Daily goal (questions)</label><select id="sciGoal" class="sci-in">${[5, 10, 15, 20, 30, 50].map(g => `<option ${g === (pr.daily_goal || 10) ? 'selected' : ''}>${g}</option>`).join('')}</select><button class="sci-btn" data-act="goal">Save goal</button><button class="sci-btn" data-act="ppchange">Change parent PIN</button><button class="sci-btn" data-act="pplock">🔒 Lock again</button><button class="sci-btn" data-act="origParent">🛠 Original parent tools</button>
+  <ul class="sci-ul"><li>Waiting to upload: <b>${P.queue.length}</b> · Rejected by the server: <b>${P.dead.length}</b></li><li>Stored: first name or nickname, level, scores and answers only.</li><li>Free Supabase pauses a project after about 7 days of no use. Open the app at least once a week, or press Restore in the Supabase dashboard if it pauses.</li></ul></div></div>`;
+  setSync();
+}
+const csvCell = v => { let s = String(v == null ? '' : v); if (/^[=+\-@\t\r]/.test(s)) s = "'" + s; return '"' + s.replace(/"/g, '""') + '"'; };
+function download(name, text, type) { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type })); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500); }
+function pmsg(t, ok) { const m = $('sciPM'); if (m) { m.className = 'sci-msg ' + (ok ? 'okk' : 'err'); m.textContent = t; } }
+const safeName = () => String(P.profile.display_name).replace(/[^A-Za-z0-9]/g, '') || 'learner';
+function sanitizeRow(a) {
+  if (!a || typeof a !== 'object' || typeof a.client_id !== 'string' || a.client_id.length < 8 || a.client_id.length > 80) return null;
+  if (!['p3', 'p4', 'p5', 'all'].includes(a.level)) return null;
+  const total = Math.round(+a.total), correct = Math.round(+a.correct); if (!(total >= 1 && total <= 300 && correct >= 0 && correct <= total)) return null;
+  const s = new Date(a.started_at), f = new Date(a.finished_at); if (isNaN(s) || isNaN(f)) return null;
+  const pct = Math.round(correct / total * 10000) / 100;
+  const det = (Array.isArray(a.details) ? a.details : []).slice(0, 300).map(i => { const o = { id: String(i.id || '').slice(0, 60), ch: String(i.ch || '').slice(0, 20), ok: i.ok ? 1 : 0, ms: Math.max(0, Math.min(1800000, Math.round(+i.ms || 0))) }; if (i.chosen != null) o.chosen = String(i.chosen).slice(0, 300); if (i.answer != null) o.answer = String(i.answer).slice(0, 300); if (i.max) { o.got = +i.got || 0; o.max = +i.max || 0; } return o; });
+  return { client_id: a.client_id, level: a.level, mode: String(a.mode || 'l1').slice(0, 20), chapter: a.chapter ? String(a.chapter).slice(0, 30) : null, scope: String(a.scope || 'chapter').slice(0, 20), started_at: s.toISOString(), finished_at: f.toISOString(), total, correct, score_pct: pct, al: alFromPct(pct), duration_sec: Math.max(0, Math.round(+a.duration_sec || 0)), avg_ms: Math.max(0, Math.round(+a.avg_ms || 0)), is_retry: !!a.is_retry, retry_of: a.retry_of ? String(a.retry_of).slice(0, 80) : null, timed_out: !!a.timed_out, details: det };
+}
+async function restoreFile(file) {
+  try {
+    if (file.size > 30e6) return pmsg('File is too big.');
+    const j = JSON.parse(await file.text()); if (!j || j.app !== 'sci' || !Array.isArray(j.attempts)) return pmsg('This is not a backup file from this app.');
+    const have = new Set(P.attempts.map(a => a.client_id)); let add = 0, skip = 0;
+    j.attempts.forEach(a => { const r = sanitizeRow(a); if (!r) { skip++; return; } if (have.has(r.client_id)) return; have.add(r.client_id); P.attempts.push(r); P.queue.push({ t: 'attempt', row: r }); add++; });
+    P.attempts.sort((a, b) => new Date(a.finished_at) - new Date(b.finished_at)); saveCache(); saveQueue(); flushQueue();
+    let st = ''; if (j.state && typeof j.state === 'object' && confirm('The backup also has chapter progress (walkthroughs, XP, error log). Replace this device\'s chapter progress with it?')) { applyRemoteState(j.state, Date.now()); P.stateDirty = true; LS.set(K.sd(uid()), 1); flushQueue(); st = ' Chapter progress restored.'; }
+    pmsg('Restored: ' + add + ' new record(s)' + (skip ? ', ' + skip + ' skipped (invalid)' : '') + '.' + st, true);
+  } catch (e) { pmsg('Could not read the file.'); }
+}
+/* ---------- login ---------- */
+function showLogin(msg) {
+  P.view = 'login'; P.session = P.session && !P.session.expired ? P.session : null; $('sciNav').style.display = 'none'; $('sciHdr').style.display = 'none'; document.body.classList.remove('sci-on', 'sci-ov', 'sci-orig'); V().style.display = 'none';
+  const ot = $('sciOT'); if (ot) ot.style.display = 'none';
+  const L = $('sciLogin'); L.style.display = 'block';
+  L.innerHTML = `<div class="sci-wrap" style="max-width:420px"><div class="sci-card" style="margin-top:20px"><div style="text-align:right"><button class="sci-btn" data-act="fsdn">A-</button><b class="sci-fsv" style="font-size:12px">${FS}%</b><button class="sci-btn" data-act="fsup">A+</button></div><div style="font-size:34px;text-align:center">🔬</div><div class="sci-h" style="text-align:center">Science HQ</div><div class="sci-sub" style="text-align:center;margin-bottom:10px">Log in with a name and PIN so progress is saved on every device.</div>
+  ${CONFIGURED ? '' : '<div class="sci-msg err">Supabase is not connected. Fill in config.js (url and anonKey).</div>'}
+  <label class="sci-sub">First name or nickname only</label><input id="sciName" class="sci-in" maxlength="30" autocomplete="username" value="${esc(LS.get(K.last, ''))}">
+  <label class="sci-sub">PIN (4–6 digits)</label><input id="sciPin" class="sci-in" type="password" inputmode="numeric" maxlength="6" autocomplete="current-password">
+  <label class="sci-sub">Level (new accounts only)</label><select id="sciLv" class="sci-in">${LV.map(l => `<option value="${l}" ${l === 'p5' ? 'selected' : ''}>${LVN[l]}</option>`).join('')}</select>
+  <button class="sci-btn pri" data-act="login" ${CONFIGURED ? '' : 'disabled'}>Log in</button><button class="sci-btn" data-act="signup" ${CONFIGURED ? '' : 'disabled'}>Create new account</button>
+  <div id="sciLM" class="sci-msg ${msg ? 'err' : ''}">${esc(msg || '')}</div>
+  <ul class="sci-ul"><li>Use a first name or nickname only (PDPA).</li><li>Each learner has their own name and PIN.</li><li>Only name, level, scores and answers are stored.</li></ul></div></div>`;
+}
+function lmsg(t, ok) { const m = $('sciLM'); if (m) { m.className = 'sci-msg ' + (ok ? 'okk' : 'err'); m.textContent = t; } }
+async function doAuth(signup) {
+  const name = ($('sciName').value || '').trim().replace(/\s+/g, ' '), pin = $('sciPin').value.trim();
+  if (Date.now() < P.lockUntil) return lmsg('Too many tries. Wait ' + Math.ceil((P.lockUntil - Date.now()) / 1000) + ' seconds.');
+  if (!name || name.length > 30) return lmsg('Enter a name (1–30 characters).');
+  if (!/^\d{4,6}$/.test(pin)) return lmsg('The PIN must be 4 to 6 digits.');
+  if (!navigator.onLine) return lmsg('You need internet to log in the first time on this device.');
+  lmsg('Please wait…', true);
+  const r = signup ? await http('/auth/v1/signup', { method: 'POST', body: { email: emailFor(name), password: pwFor(pin) } }) : await http('/auth/v1/token?grant_type=password', { method: 'POST', body: { email: emailFor(name), password: pwFor(pin) } });
+  if (r.net) return lmsg('Cannot reach the server. Try again.');
+  if (!r.ok || !r.data || !r.data.access_token) {
+    if (signup) { const t = JSON.stringify(r.data || ''); if (/already|registered|exists/i.test(t)) return lmsg('This name is already registered. Press Log in, or use another name.'); if (/confirm/i.test(t) || (r.ok && r.data && !r.data.access_token)) return lmsg('Account created, but email confirmation is still ON in Supabase. Turn off "Confirm email" (see the setup steps).'); return lmsg('Sign-up failed (' + r.status + ').'); }
+    if (r.status === 400 || r.status === 401) { P.fails++; if (P.fails >= 5) { P.lockUntil = Date.now() + 30000; P.fails = 0; return lmsg('Wrong name or PIN. Too many tries – wait 30 seconds.'); } return lmsg('Wrong name or PIN. Try again.'); }
+    return lmsg('Log in failed (' + r.status + ').');
+  }
+  P.fails = 0; LS.set(K.last, name); saveSession(r.data, name);
+  await enter(name, signup ? $('sciLv').value : null);
+}
+async function enter(name, newLevel) {
+  const u = uid(), owner = LS.get(K.owner, null);
+  if (owner && owner !== u) { /* another learner used this device: park their progress, load this learner's */
+    try { LS.set(K.st(owner), { json: S, at: localAt() }); } catch (e) {}
+    const mine = LS.get(K.st(u), null); S = blankState(); try { localStorage.setItem(LS_KEY, JSON.stringify(S)); localStorage.setItem(LS_KEY + '-at', '0'); } catch (e) {}
+    if (mine && mine.json) { S = Object.assign(blankState(), mine.json); try { localStorage.setItem(LS_KEY, JSON.stringify(S)); localStorage.setItem(LS_KEY + '-at', String(mine.at || 0)); } catch (e) {} }
+    try { setChapter(S.chapter || 'p3-c1'); } catch (e) { setChapter('p3-c1'); }
+  }
+  LS.set(K.owner, u);
+  P.queue = LS.get(K.q(u), []); P.attempts = LS.get(K.c(u), []); P.dead = LS.get(K.d(u), []); P.profile = LS.get(K.p(u), null); P.stateDirty = !!LS.get(K.sd(u), 0);
+  if (newLevel) {
+    P.profile = { display_name: name, level: newLevel, daily_goal: 10 }; saveProf();
+    const first = CHAPTERS.find(c => chLevel(c.id) === newLevel); if (first) { S.chapter = first.id; setChapter(first.id); try { localStorage.setItem(LS_KEY, JSON.stringify(S)); localStorage.setItem(LS_KEY + '-at', String(Date.now())); } catch (e) {} P.stateDirty = true; }
+    const r = await rest('sci_profiles?on_conflict=user_id', { method: 'POST', body: [P.profile], headers: { Prefer: 'resolution=merge-duplicates,return=minimal' } });
+    if (!r.ok) { P.queue.push({ t: 'profile_new', row: Object.assign({}, P.profile) }); saveQueue(); }
+  }
+  await pullAll();
+  if (!P.profile) P.profile = { display_name: name || (P.session && P.session.name) || 'Learner', level: curLevel(), daily_goal: 10 };
+  P.parentOK = false; P.recLevel = null;
+  $('sciLogin').style.display = 'none'; $('sciNav').style.display = 'flex'; $('sciHdr').style.display = 'flex'; document.body.classList.add('sci-on');
+  const sv = LS.get(K.s(u), null); P.S = sv && sv.steps ? sv : null;
+  flushQueue(); show('home');
+}
+function logout() {
+  if ((P.queue.length || P.stateDirty) && !confirm('Some progress has not been uploaded yet. It stays on this device and uploads when you log in again with internet. Log out anyway?')) return;
+  try { LS.set(K.st(uid()), { json: S, at: localAt() }); } catch (e) {}
+  LS.del(K.sess); P.session = null; P.S = null; P.profile = null; P.attempts = []; P.queue = []; clearInterval(show.tm); showLogin();
+}
+/* ---------- font size ---------- */
+let FS = LS.get('sci_fs', 100);
+function applyFS() {
+  FS = Math.max(80, Math.min(220, FS));
+  const v = $('sciView'), l = $('sciLogin'); if (v) v.style.zoom = FS / 100; if (l) l.style.zoom = FS / 100;
+  document.documentElement.style.fontSize = (16 * FS / 100) + 'px'; document.documentElement.style.setProperty('--imgz', Math.min(1.6, FS / 100));
+  document.querySelectorAll('.sci-fsv').forEach(e => e.textContent = FS + '%');
+  const n = $('sciNav'); if (n) n.style.fontSize = Math.min(FS, 130) / 100 + 'em';
+}
+/* ---------- key-term meanings (from your own concept cards) ---------- */
+let GL = null;
+const stem = w => { w = String(w).toLowerCase().replace(/[^a-z]/g, ''); return w.length > 4 && w.endsWith('s') && !w.endsWith('ss') ? w.slice(0, -1) : w; };
+function glossary() {
+  if (GL) return GL; GL = [];
+  CHAPTERS.forEach(c => (c.CARDS || []).forEach(card => {
+    const body = String(card.body || ''), txt = stripTags(body.replace(/<\/(p|li|div|h\d)>/g, '$& ').replace(/<br\s*\/?>/g, ' ')), sents = txt.split(/(?<=[.?!])\s+/), re = /<b>([^<]{2,40})<\/b>/g; let m;
+    while ((m = re.exec(body))) {
+      const term = m[1].replace(/[.,:;]+$/, '').trim(), key = term.toLowerCase(); if (!/[a-z]/i.test(term)) continue;
+      const sent = sents.find(s => s.toLowerCase().includes(key)) || txt; if (GL.some(g => g.key === key && g.card === card.id && g.ch === c.id)) continue;
+      GL.push({ term, key, words: key.split(/[^a-z]+/).filter(Boolean).map(stem), def: short(sent, 240), card: card.id, cardTitle: card.title, ch: c.id });
+    }
+  }));
+  return GL;
+}
+function lookup(word, ctx) {
+  const w = stem(word); if (w.length < 3) return [];
+  const c = glossary().filter(g => g.words.includes(w)), cl = String(ctx || '').toLowerCase();
+  return c.sort((a, b) => (cl.includes(b.key) ? 1 : 0) - (cl.includes(a.key) ? 1 : 0) || a.words.length - b.words.length || (a.ch === curCh() ? -1 : 1) - (b.ch === curCh() ? -1 : 1)).slice(0, 2);
+}
+function wordAt(x, y) {
+  let node, off; if (document.caretPositionFromPoint) { const p = document.caretPositionFromPoint(x, y); if (p) { node = p.offsetNode; off = p.offset; } } else if (document.caretRangeFromPoint) { const r = document.caretRangeFromPoint(x, y); if (r) { node = r.startContainer; off = r.startOffset; } }
+  if (!node || node.nodeType !== 3) return null; const t = node.textContent; let a = off, b = off; const isW = ch => /[A-Za-z'’-]/.test(ch || '');
+  while (a > 0 && isW(t[a - 1])) a--; while (b < t.length && isW(t[b])) b++; const w = t.slice(a, b).replace(/^['’-]+|['’-]+$/g, ''); if (w.length < 3) return null;
+  const rg = document.createRange(); rg.setStart(node, a); rg.setEnd(node, b); const rc = rg.getBoundingClientRect(); const par = node.parentElement && node.parentElement.closest('p,li,div,td,span.w,.stem');
+  return { w, rc, ctx: (par ? par.textContent : t).slice(0, 400) };
+}
+let HINT = null;
+function closeDict() { const m = $('sciWM'); if (m) m.style.display = 'none'; }
+function openDict(w, ctx) {
+  const hits = lookup(w, ctx);
+  let box = $('sciWM'); if (!box) { box = document.createElement('div'); box.id = 'sciWM'; document.body.appendChild(box); }
+  box.innerHTML = `<div class="sci-wmc"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><div style="font-size:22px;font-weight:700">${esc(w)}</div><div><button class="sci-btn" data-act="say" data-v="${esc(hits[0] ? hits[0].term + '. ' + hits[0].def : w)}">🔊 Read</button><button class="sci-btn" data-act="wmclose">✕ Close</button></div></div>${hits.map(h => `<div class="sci-wmb"><b>${esc(h.term)}</b><div>${esc(h.def)}</div><div class="sci-sub" style="margin-top:4px">From: ${esc(chTitle(h.ch))} · card “${esc(h.cardTitle)}”</div>${h.ch === curCh() ? `<button class="sci-btn" data-act="opencard" data-v="${esc(h.card)}">📖 Open the concept card</button>` : ''}</div>`).join('')}</div>`;
+  box.style.display = 'flex'; box.onclick = e => { if (e.target === box) return closeDict(); const a = e.target.closest('[data-act]'); if (!a) return; if (a.dataset.act === 'wmclose') closeDict(); else if (a.dataset.act === 'say') { try { speak(a.dataset.v); } catch (er) {} } else if (a.dataset.act === 'opencard') { closeDict(); try { showCard(a.dataset.v); } catch (er) {} } };
+}
+function hookWords() {
+  const hint = document.createElement('button'); hint.id = 'sciHint'; hint.type = 'button'; hint.textContent = '📖 meaning'; document.body.appendChild(hint);
+  hint.onclick = () => { hint.style.display = 'none'; if (HINT) openDict(HINT.w, HINT.ctx); };
+  document.addEventListener('click', e => {
+    if (e.target.closest('#sciHdr,#sciNav,#sciHint,#sciWM,#sciGear,button,input,select,textarea,a,summary,.overlay .row')) { if (!e.target.closest('#sciHint')) hint.style.display = 'none'; return; }
+    if (!P.session) return; const r = wordAt(e.clientX, e.clientY);
+    if (!r || !lookup(r.w, r.ctx).length) { hint.style.display = 'none'; return; }
+    HINT = r; hint.style.left = Math.max(8, Math.min(window.innerWidth - 110, r.rc.left)) + 'px'; hint.style.top = (r.rc.bottom + 6) + 'px'; hint.style.display = 'block'; clearTimeout(hint.t); hint.t = setTimeout(() => hint.style.display = 'none', 4000);
+  });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeDict(); });
+}
+/* ---------- actions ---------- */
+function startMock(scope) {
+  let sc = scope === 'all' ? 'all' : curCh(); const pool = [];
+  (sc === 'all' ? CHAPTERS : [chById(sc)]).forEach(c => c.MCQ.forEach(q => pool.push({ id: q.id, ch: c.id })));
+  if (pool.length < 8 && sc !== 'all') { toast('This chapter has few questions, so the mock uses all chapters.'); sc = 'all'; pool.length = 0; CHAPTERS.forEach(c => c.MCQ.forEach(q => pool.push({ id: q.id, ch: c.id }))); }
+  P.scope = sc === 'all' ? 'all' : 'chapter';
+  startSession('mock', shuf(pool).slice(0, MOCK_N), null, sc);
+}
+function startOrig(fn) { P.pass = false; fn(); }
+const ACT = {
+  login: () => doAuth(false), signup: () => doAuth(true),
+  lvl(el) { const l = el.dataset.v; if (l === curLevel()) return; const c = CHAPTERS.find(x => chLevel(x.id) === l); if (!c) return; S.chapter = c.id; setChapter(c.id); saveSoon(); queueProfile({ level: l }); show(P.view); },
+  chsel(el) { S.chapter = el.value; setChapter(el.value); saveSoon(); show(P.view); },
+  locked() { toast('Score 80% in Level 1 first to unlock this.'); },
+  walk() { startWalk(); }, notes() { go('notes'); }, mm() { startMM(); },
+  l1() { startMcq(1); }, l2() { startMcq(2); }, l3() { startOeq(); }, sapm() { startMcq('sap'); }, sapo() { startOeq('sap'); },
+  errlog() { startMcq('review'); },
+  mock(el) { if (confirm('Timed mock: up to ' + MOCK_N + ' questions, ' + (MOCK_SEC / 60) + ' minutes. Answers are shown at the end. Start?')) startMock(el.dataset.v); },
+  redo() { const w = weakIds().slice(0, 12); if (!w.length) { toast('No mistakes to fix. Great! 🎉'); return; } P.scope = 'chapter'; startSession('redo', shuf(w)); },
+  resume() { const sv = LS.get(K.s(uid()), null); if (!sv) return show('home'); P.S = sv; show('quiz'); },
+  dropsess() { if (confirm('Drop the unfinished session?')) { clearSess(); renderHome(); } },
+  ans(el) { answer(+el.dataset.i); }, next() { nextStep(); },
+  retry() { const r = P.res; if (!r) return; P.scope = r.scope === 'all' ? 'all' : 'chapter'; startSession(r.row.mode, r.defs, r.row.retry_of || r.row.client_id, r.scope); },
+  reclv(el) { P.recLevel = el.dataset.v; renderRecords(); },
+  async refresh() { toast('Refreshing…'); await flushQueue(); const ok = await pullAll(); toast(ok ? 'Updated' : 'Could not connect – showing data on this device'); renderRecords(); },
+  det(el) { const r = $('det_' + el.dataset.v); if (r) r.style.display = r.style.display === 'none' ? 'table-row' : 'none'; },
+  logout, gear() { const g = $('sciGear'); g.style.display = g.style.display === 'block' ? 'none' : 'block'; },
+  parent() { $('sciGear').style.display = 'none'; show('parent'); },
+  fsup() { FS += 10; LS.set('sci_fs', FS); applyFS(); }, fsdn() { FS -= 10; LS.set('sci_fs', FS); applyFS(); }, wmclose: closeDict,
+  say(el) { try { speak(el.dataset.v); } catch (e) {} },
+  async install() { if (P.installEvt) { P.installEvt.prompt(); P.installEvt = null; } else toast('Use the browser menu: Install app / Add to Home Screen'); },
+  origHome() { P.pass = true; go('dash'); }, origParent() { P.pass = true; askPin(() => go('parent')); },
+  async pplogin() {
+    const pin = ($('sciPP').value || '').trim(); if (!/^\d{4,6}$/.test(pin)) return pmsg('The PIN must be 4–6 digits.');
+    const h = await sha('sci-parent:' + uid() + ':' + pin);
+    if (P.profile.parent_pin_hash) { if (h !== P.profile.parent_pin_hash) return pmsg('Wrong parent PIN.'); P.parentOK = true; return renderParent(); }
+    if (pin !== ($('sciPP2').value || '').trim()) return pmsg('The PINs do not match.');
+    queueProfile({ parent_pin_hash: h }); P.parentOK = true; renderParent();
+  },
+  pplock() { P.parentOK = false; renderParent(); },
+  ppchange() { if (confirm('Set a new parent PIN?')) { P.profile.parent_pin_hash = null; P.parentOK = false; queueProfile({ parent_pin_hash: null }); renderParent(); } },
+  goal() { queueProfile({ daily_goal: +$('sciGoal').value || 10 }); pmsg('Goal saved.', true); },
+  csvA() { const h = ['date', 'level', 'mode', 'chapter', 'total', 'correct', 'percent', 'AL_indicative', 'seconds', 'avg_ms', 'retry', 'time_up']; const rows = P.attempts.map(a => [a.finished_at, a.level, a.mode, a.chapter, a.total, a.correct, a.score_pct, a.al, a.duration_sec, a.avg_ms, a.is_retry ? 'yes' : 'no', a.timed_out ? 'yes' : 'no']); download('science_' + safeName() + '_attempts.csv', '﻿' + [h].concat(rows).map(r => r.map(csvCell).join(',')).join('\r\n'), 'text/csv'); },
+  csvB() { const h = ['date', 'level', 'mode', 'chapter', 'question', 'learner_answer', 'correct_answer', 'correct', 'ms']; const rows = []; P.attempts.forEach(a => (a.details || []).forEach(i => { const e = qOf(i.id); rows.push([a.finished_at, a.level, a.mode, i.ch || a.chapter, e ? e.q.stem : i.id, i.chosen, i.answer, i.ok ? 1 : 0, i.ms]); })); download('science_' + safeName() + '_answers.csv', '﻿' + [h].concat(rows).map(r => r.map(csvCell).join(',')).join('\r\n'), 'text/csv'); },
+  json() { download('science_' + safeName() + '_backup_' + sgDay(new Date()) + '.json', JSON.stringify({ app: 'sci', version: 1, exported_at: new Date().toISOString(), profile: { display_name: P.profile.display_name, level: P.profile.level, daily_goal: P.profile.daily_goal }, attempts: P.attempts, state: S }, null, 1), 'application/json'); pmsg('Backup downloaded.', true); }
+};
+/* ---------- boot ---------- */
+function mount() {
+  const head = document.head;
+  [['link', { rel: 'manifest', href: 'manifest.webmanifest' }], ['meta', { name: 'theme-color', content: '#1e1b4b' }], ['link', { rel: 'apple-touch-icon', href: 'icon-192.png' }]].forEach(([t, a]) => { if (!document.querySelector(t + (a.rel ? '[rel="' + a.rel + '"]' : '[name="' + a.name + '"]'))) { const e = document.createElement(t); Object.keys(a).forEach(k => e.setAttribute(k, a[k])); head.appendChild(e); } });
+  try { document.documentElement.setAttribute('data-theme', 'light'); } catch (e) {}
+  const root = document.createElement('div'); root.id = 'sciRoot';
+  root.innerHTML = `<div id="sciHdr"><div class="sci-logo"><span>🔬</span><b>Science HQ</b></div><div class="sci-pills"><span id="sciStr" class="sci-pill">🔥 0</span><span id="sciXp" class="sci-pill">⭐ 0 XP</span><span id="sciSync" class="sci-sync"></span><button class="sci-gearb" data-act="gear" title="Menu" aria-label="Menu">⚙️</button></div><div id="sciGear"><div class="sci-sub">Text size</div><div><button class="sci-btn" data-act="fsdn">A-</button><b class="sci-fsv">100%</b><button class="sci-btn" data-act="fsup">A+</button></div><div style="margin-top:8px"><button class="sci-btn" data-act="parent">👪 Parent area</button></div><div><button class="sci-btn" data-act="install">📲 Install app</button></div><div><button class="sci-btn" data-act="logout">🚪 Log out</button></div></div></div><div id="sciLogin"></div><div id="sciView"></div><div id="sciToast"></div><div id="sciNav">${TABS.map(t => `<button data-go="${t[0]}"><b>${t[1]}</b>${t[2]}</button>`).join('')}</div>`;
+  document.body.appendChild(root);
+  root.addEventListener('click', e => {
+    const g = e.target.closest('#sciNav [data-go]'); if (g) { if (g.dataset.go === 'records') P.recLevel = null; return show(g.dataset.go); }
+    const g2 = e.target.closest('[data-go2]'); if (g2) { if (g2.dataset.go2 === 'records') P.recLevel = null; return show(g2.dataset.go2); }
+    const a = e.target.closest('[data-act]'); if (a && ACT[a.dataset.act] && a.tagName !== 'SELECT') { try { ACT[a.dataset.act](a, e); } catch (er) { console.error(er); } }
+  });
+  root.addEventListener('change', e => { if (e.target.id === 'sciRestore' && e.target.files[0]) restoreFile(e.target.files[0]); if (e.target.dataset && e.target.dataset.act === 'chsel') ACT.chsel(e.target); });
+  root.addEventListener('keydown', e => { if (e.key === 'Enter' && P.view === 'login') ACT.login(); });
+  document.addEventListener('click', e => { const b = e.target.closest('#sciOT [data-back]'); if (b) { P.pass = false; show(b.dataset.back === 'home' ? 'home' : b.dataset.back); } });
+  window.addEventListener('online', () => { setSync(); flushQueue(); }); window.addEventListener('offline', setSync);
+  window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); P.installEvt = e; });
+  setInterval(() => { if (P.queue.length || P.stateDirty) flushQueue(); }, 30000);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) flushQueue(); });
+  if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) navigator.serviceWorker.register('sw.js').catch(() => {});
+  applyFS(); hookWords();
+  const ss = LS.get(K.sess, null);
+  if (ss && ss.uid && !ss.expired) { P.session = ss; enter(ss.name, null); }
+  else if (ss && ss.uid && ss.expired) { P.session = null; showLogin('Session expired. Please log in again (unsent records stay on this device).'); }
+  else showLogin();
+}
+mount();
+window.__SCI = P;
+})();
+/* ===== END ADD-ON (SCI) SCRIPT ===== */
+</script>
 </body></html>
